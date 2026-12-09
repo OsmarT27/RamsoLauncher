@@ -1,0 +1,42 @@
+TERMOS DE USO (EULA)
+RamsoLight Launcher e plugins
+
+Criado por: Osmar Tavares
+Instagram: @osmar.t.neto
+
+PROJETO NÃO OFICIAL
+Este software é um projeto independente e NÃO OFICIAL. Não foi desenvolvido, publicado, revisado, aprovado, certificado, autorizado ou distribuído pela MA Lighting.
+
+O criador deste projeto não possui qualquer vínculo comercial, profissional, contratual, societário ou de representação com a MA Lighting ou com os desenvolvedores oficiais do grandMA2.
+
+USO DE INTELIGÊNCIA ARTIFICIAL
+Os plugins e este launcher foram gerados com o auxílio do Claude, da Anthropic, tendo como base outros plugins de grandMA2 já existentes, e foram conferidos pelo criador. Isso não representa participação, garantia, responsabilidade ou vínculo da Anthropic com este projeto.
+
+Podem conter erros, imprecisões ou incompatibilidades.
+
+USO POR CONTA E RISCO DO USUÁRIO
+A UTILIZAÇÃO DESTE SOFTWARE É REALIZADA EXCLUSIVAMENTE POR CONTA E RISCO DO USUÁRIO.
+
+O usuário assume integralmente a responsabilidade por qualquer consequência decorrente de sua instalação ou utilização.
+
+RISCO DE PERDA DE DADOS
+Os plugins executam comandos que SOBRESCREVEM e podem APAGAR dados do show (importação via PSR, limpeza de Presets, Groups e Layouts, apagar DmxUniverse). Antes de usar em um evento, teste em um show de teste ou no onPC e mantenha seus próprios backups.
+
+CÓPIAS DE TERCEIROS
+O criador somente pode responder pela versão original disponibilizada diretamente por ele. Cópias obtidas de terceiros podem ter sido modificadas ou adulteradas, inclusive com código malicioso.
+
+O criador não se responsabiliza por versões redistribuídas, alteradas, recompiladas, incorporadas a outros instaladores ou obtidas de fontes não controladas por ele.
+
+DECLARAÇÃO DO USUÁRIO
+Ao aceitar, o usuário declara que compreendeu que:
+  1. Este é um projeto NÃO OFICIAL.
+  2. Não existe vínculo com a MA Lighting.
+  3. Houve uso de inteligência artificial na criação do software.
+  4. Erros ou incompatibilidades podem ocorrer.
+  5. Os plugins podem apagar ou sobrescrever dados do show.
+  6. Cópias de terceiros podem ter sido adulteradas.
+  7. A instalação e o uso são feitos por sua conta e risco.
+
+CRÉDITOS
+Osmar Tavares
+Instagram: @osmar.t.neto

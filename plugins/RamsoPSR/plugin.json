@@ -1,0 +1,370 @@
+{
+  "id": "ramsopsr",
+  "name": "RamsoLight PSR",
+  "version": "1.2",
+  "author": "Osmar Tavares",
+  "description": "Importa Groups, Layouts e Presets de um show partial para o show da locadora usando o PSR, com backup antes e depois.",
+  "files": {
+    "template": "RamsoPSR_modelo.lua",
+    "xml": "RamsoPSR.xml",
+    "outLua": "RamsoPSR.lua",
+    "outXml": "RamsoPSR.xml"
+  },
+  "sections": [
+    {
+      "id": "geral",
+      "title": "Geral",
+      "icon": "\ue713",
+      "options": [
+        {
+          "type": "choice",
+          "key": "MODO_AUTOMATICO",
+          "title": "Modo de uso",
+          "desc": "Autom\u00e1tico: voc\u00ea configura tudo aqui e a mesa s\u00f3 mostra um resumo e pede confirma\u00e7\u00e3o. Manual: a mesa pergunta tudo, toda vez que o plugin roda (as op\u00e7\u00f5es desta tela viram valores sugeridos).",
+          "choices": [
+            {
+              "value": true,
+              "label": "Autom\u00e1tico"
+            },
+            {
+              "value": false,
+              "label": "Manual"
+            }
+          ],
+          "default": true
+        },
+        {
+          "type": "text",
+          "key": "NOME_PARTIAL",
+          "title": "Nome do partial",
+          "desc": "O show padr\u00e3o com seus Groups, Layouts e Presets. Digite o nome SEM a extens\u00e3o: o plugin procura NOME.show.gz. Use s\u00f3 letras, n\u00fameros, espa\u00e7o, ponto, h\u00edfen e underline.",
+          "default": "RamsoPSR",
+          "required": true,
+          "sanitize": true
+        },
+        {
+          "type": "choice",
+          "key": "DRIVE_PSR",
+          "title": "Onde est\u00e1 o arquivo do partial",
+          "desc": "Console = disco interno. USB = pendrive conectado na mesa.",
+          "choices": [
+            {
+              "value": "1",
+              "label": "Console"
+            },
+            {
+              "value": "4",
+              "label": "USB"
+            }
+          ],
+          "default": "1"
+        },
+        {
+          "type": "toggle",
+          "key": "PERGUNTAR_PARTIAL",
+          "title": "Perguntar o nome do partial a cada uso",
+          "desc": "\u00datil se voc\u00ea tem v\u00e1rios partials. Desligado, o plugin usa sempre o nome acima.",
+          "default": false,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "backups",
+      "title": "Backups",
+      "icon": "\ue74e",
+      "options": [
+        {
+          "type": "text",
+          "key": "PREFIXO_BACKUP_ORIGINAL",
+          "title": "Prefixo do backup original",
+          "desc": "C\u00f3pia do show da locadora, salva ANTES do PSR. Nome = prefixo + nome do partial.",
+          "default": "SHOW_ORIGINAL_",
+          "sanitize": true
+        },
+        {
+          "type": "text",
+          "key": "PREFIXO_BACKUP_FINAL",
+          "title": "Prefixo do backup final",
+          "desc": "C\u00f3pia do show com tudo importado, salva DEPOIS do PSR.",
+          "default": "SHOW_FINAL_",
+          "sanitize": true
+        },
+        {
+          "type": "preview",
+          "title": "Pr\u00e9via dos nomes",
+          "desc": ""
+        },
+        {
+          "type": "toggle",
+          "key": "USAR_DATA_HORA",
+          "title": "Data e hora no nome dos backups",
+          "desc": "Acrescenta _DDMM_HHMM (dia, m\u00eas, hora e minuto). Nunca sobrescreve um backup antigo.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "AVISAR_SOBRESCRITA",
+          "title": "Avisar sobre substitui\u00e7\u00e3o de backup",
+          "desc": "Sem data e hora, o novo backup substitui o de mesmo nome. A mesa mostra um aviso antes de continuar.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            },
+            {
+              "key": "USAR_DATA_HORA",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "BACKUP_FINAL",
+          "title": "Salvar backup final depois do PSR",
+          "desc": "Guarda uma c\u00f3pia do show j\u00e1 com tudo importado.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "USAR_PENDRIVE",
+          "title": "Salvar os backups tamb\u00e9m no pendrive",
+          "desc": "S\u00f3 ative se houver um pendrive conectado na mesa.",
+          "default": false,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "note",
+          "title": "Modo manual",
+          "desc": "A mesa pergunta data e hora, backup final e pendrive na hora.",
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "limpeza",
+      "title": "Limpeza e itens",
+      "icon": "\ue74d",
+      "options": [
+        {
+          "type": "note",
+          "title": "Modo manual",
+          "desc": "A mesa pergunta limpeza, DMX, comandos no System Monitor e itens a importar na hora.",
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": false
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "LIMPAR_ANTES",
+          "title": "Limpar antes do PSR",
+          "desc": "CUIDADO: apaga Presets (a partir do 30), Groups (a partir do 40) e Layouts (a partir do 20) do show atual. O backup original \u00e9 salvo antes.",
+          "default": false,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "APAGAR_DMX",
+          "title": "Apagar o DmxUniverse 1 antes do PSR",
+          "desc": "Padr\u00e3o do plugin: ligado. Mantenha como est\u00e1 se voc\u00ea j\u00e1 usava assim.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "MOSTRAR_LOG",
+          "title": "Mostrar comandos no System Monitor",
+          "desc": "Desligado: s\u00f3 o t\u00edtulo e os erros. Ligado: cada comando executado (\u00fatil para descobrir um problema).",
+          "default": false,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "heading",
+          "title": "Itens a importar",
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_Groups",
+          "title": "Groups",
+          "desc": "Importa os Groups 1 a 100 do partial.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_Layouts",
+          "title": "Layouts",
+          "desc": "Importa os Layouts 1 a 100 do partial.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetDimmer",
+          "title": "Preset Dimmer",
+          "desc": "Presets 1.1 a 1.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetPosition",
+          "title": "Preset Position",
+          "desc": "Presets 2.1 a 2.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetGobo",
+          "title": "Preset Gobo",
+          "desc": "Presets 3.1 a 3.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetColor",
+          "title": "Preset Color",
+          "desc": "Presets 4.1 a 4.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetBeam",
+          "title": "Preset Beam",
+          "desc": "Presets 5.1 a 5.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetFocus",
+          "title": "Preset Focus",
+          "desc": "Presets 6.1 a 6.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetControl",
+          "title": "Preset Control",
+          "desc": "Presets 7.1 a 7.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "IMP_PresetALL",
+          "title": "Preset ALL",
+          "desc": "Presets 0.1 a 0.100.",
+          "default": true,
+          "showIf": [
+            {
+              "key": "MODO_AUTOMATICO",
+              "value": true
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

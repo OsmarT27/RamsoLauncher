@@ -1,0 +1,120 @@
+{
+  "id": "layout-merger",
+  "name": "Layout Merger",
+  "version": "1.3",
+  "description": "Mescla e empilha múltiplos layouts verticalmente via XML no grandMA2 3.9, com centralização em X e espaçamento configurável.",
+  "files": {
+    "template": "LayoutMerger_modelo.lua",
+    "xml": "LayoutMerger.xml",
+    "outLua": "LayoutMerger.lua",
+    "outXml": "LayoutMerger.xml"
+  },
+  "sections": [
+    {
+      "title": "Geral",
+      "icon": "",
+      "options": [
+        {
+          "type": "heading",
+          "title": "Comportamento do empilhamento"
+        },
+        {
+          "type": "text",
+          "key": "MERGED_NAME",
+          "title": "Nome do layout mesclado",
+          "desc": "Nome aplicado automaticamente ao Layout de destino criado após a mesclagem.",
+          "default": "LAYOUT MERGER",
+          "required": true,
+          "sanitize": true
+        },
+        {
+          "type": "choice",
+          "key": "DIRECTION",
+          "title": "Direção do empilhamento vertical",
+          "desc": "Define se os próximos layouts serão empilhados para baixo (Y menor) ou para cima (Y maior).",
+          "default": "-1",
+          "choices": [
+            {
+              "label": "Para baixo (Y menor)",
+              "value": "-1"
+            },
+            {
+              "label": "Para cima (Y maior)",
+              "value": "1"
+            }
+          ]
+        },
+        {
+          "type": "toggle",
+          "key": "CENTRALIZAR_X",
+          "title": "Centralizar blocos no eixo X",
+          "desc": "Alinha horizontalmente o centro de cada layout empilhado com o centro do primeiro layout.",
+          "default": true
+        },
+        {
+          "type": "choice",
+          "key": "TEMPO_ESPERA",
+          "title": "Tempo de espera (Export / Import XML)",
+          "desc": "Pausa em segundos após exportar e importar o XML. Aumente se a mesa ou o PC demorarem para gravar o arquivo.",
+          "default": "0.3",
+          "choices": [
+            {
+              "label": "0.3s (Padrão)",
+              "value": "0.3"
+            },
+            {
+              "label": "0.5s (Seguro)",
+              "value": "0.5"
+            },
+            {
+              "label": "1.0s (Lento)",
+              "value": "1.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Padrões na mesa",
+      "icon": "",
+      "options": [
+        {
+          "type": "heading",
+          "title": "Valores sugeridos nas caixas de entrada"
+        },
+        {
+          "type": "text",
+          "key": "ORIGENS_PADRAO",
+          "title": "Layouts de origem sugeridos",
+          "desc": "Texto sugerido ao abrir o plugin na mesa (números separados por vírgula).",
+          "default": "1,2,3",
+          "required": true,
+          "sanitize": false
+        },
+        {
+          "type": "text",
+          "key": "DESTINO_PADRAO",
+          "title": "Layout de destino sugerido",
+          "desc": "Número de layout sugerido para receber o resultado da mesclagem.",
+          "default": "99",
+          "required": true,
+          "sanitize": true
+        },
+        {
+          "type": "text",
+          "key": "ESPACAMENTO_PADRAO",
+          "title": "Espaçamento vertical sugerido",
+          "desc": "Distância padrão (em unidades do Layout View) entre um bloco e outro.",
+          "default": "2",
+          "required": true,
+          "sanitize": true
+        },
+        {
+          "type": "note",
+          "title": "Como funciona na mesa",
+          "desc": "Ao executar o plugin no grandMA2, você ainda poderá alterar as origens, o destino e o espaçamento diretamente nas janelas de entrada antes de confirmar."
+        }
+      ]
+    }
+  ]
+}
