@@ -1,0 +1,10 @@
+﻿RamsoClock (Plugin FFGL Source para Resolume Arena x64)
+
+Instalacao:
+1. Feche o Resolume Arena.
+2. Copie o arquivo RamsoClock.dll para:
+   Documentos\Resolume Arena\Extra Effects\
+3. Abra o Resolume Arena e procure por "RamsoClock" na aba Sources.
+
+Requisitos:
+Windows 10/11 64 bits, Resolume Arena 7.3.1 ou superior e Microsoft Visual C++ Redistributable x64.
