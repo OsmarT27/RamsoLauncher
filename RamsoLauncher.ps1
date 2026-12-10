@@ -1,12 +1,13 @@
 ﻿# =====================================================================
-#  RamsoLight Launcher  -  Biblioteca e Central de Plugins (grandMA2)
+#  RamsoLauncher | RamsoHubStudio (Central de Iluminacao e Video)
+#  Suporte multiplataforma: grandMA2 & Resolume Arena
 #  Criado por Osmar Tavares (@osmar.t.neto)
 # =====================================================================
 $ErrorActionPreference = 'Stop'
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms, System.IO.Compression, System.IO.Compression.FileSystem
 
 $Root         = $PSScriptRoot
-$AppVersion   = '0.3'
+$AppVersion   = '0.5.1'
 $Author       = 'Osmar Tavares'
 $Insta        = '@osmar.t.neto'
 $GithubRepo   = 'OsmarT27/RamsoLauncher'
@@ -22,7 +23,7 @@ $NS = 'xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x
 $MainXaml = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="RamsoLight Launcher" Width="1040" Height="780" MinWidth="900" MinHeight="640"
+        Title="RamsoLauncher | RamsoHubStudio" Width="1060" Height="780" MinWidth="920" MinHeight="640"
         WindowStartupLocation="CenterScreen" Background="#121212" Foreground="#E8E8E8"
         FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True" SnapsToDevicePixels="True">
   <Window.Resources>
@@ -96,7 +97,7 @@ $MainXaml = @'
             </StackPanel>
             <ControlTemplate.Triggers>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Track" Property="Background" Value="#C8102E"/>
+                <Setter TargetName="Track" Property="Background" Value="#7C3AED"/>
                 <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
                 <Setter TargetName="Thumb" Property="Margin" Value="0,0,3,0"/>
                 <Setter TargetName="Lbl" Property="Text" Value="Ligado"/>
@@ -118,7 +119,7 @@ $MainXaml = @'
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Track" Property="Background" Value="#C8102E"/>
+                <Setter TargetName="Track" Property="Background" Value="#7C3AED"/>
                 <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
                 <Setter TargetName="Thumb" Property="Margin" Value="0,0,3,0"/>
               </Trigger>
@@ -140,11 +141,11 @@ $MainXaml = @'
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#C8102E"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#C8102E"/>
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#C8102E"/>
+                <Setter TargetName="Bd" Property="Background" Value="#7C3AED"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
                 <Setter Property="Foreground" Value="White"/>
               </Trigger>
             </ControlTemplate.Triggers>
@@ -167,8 +168,8 @@ $MainXaml = @'
                 <Setter TargetName="Bd" Property="Background" Value="#1D1D1D"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#241519"/>
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#C8102E"/>
+                <Setter TargetName="Bd" Property="Background" Value="#1E172E"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -190,8 +191,8 @@ $MainXaml = @'
                 <Setter TargetName="Bd" Property="Background" Value="#222222"/>
               </Trigger>
               <Trigger Property="IsChecked" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#241519"/>
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#C8102E"/>
+                <Setter TargetName="Bd" Property="Background" Value="#1E172E"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -208,19 +209,19 @@ $MainXaml = @'
       <Setter Property="Template">
         <Setter.Value>
           <ControlTemplate TargetType="Button">
-            <Border x:Name="Bd" Background="#C8102E" CornerRadius="5" Padding="{TemplateBinding Padding}">
+            <Border x:Name="Bd" Background="#7C3AED" CornerRadius="5" Padding="{TemplateBinding Padding}">
               <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#E0173A"/>
+                <Setter TargetName="Bd" Property="Background" Value="#8B5CF6"/>
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#A50D26"/>
+                <Setter TargetName="Bd" Property="Background" Value="#6D28D9"/>
               </Trigger>
               <Trigger Property="IsEnabled" Value="False">
-                <Setter TargetName="Bd" Property="Background" Value="#3A2226"/>
-                <Setter Property="Foreground" Value="#7A6A6D"/>
+                <Setter TargetName="Bd" Property="Background" Value="#2B223D"/>
+                <Setter Property="Foreground" Value="#746A85"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -241,7 +242,7 @@ $MainXaml = @'
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#C8102E"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
               </Trigger>
               <Trigger Property="IsPressed" Value="True">
                 <Setter TargetName="Bd" Property="Background" Value="#353535"/>
@@ -292,7 +293,7 @@ $MainXaml = @'
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsKeyboardFocused" Value="True">
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#C8102E"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#7C3AED"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -311,10 +312,15 @@ $MainXaml = @'
       </Grid.RowDefinitions>
 
       <!-- CABECALHO -->
-      <Border Grid.Row="0" Background="#121212" BorderBrush="#C8102E" BorderThickness="0,0,0,1" Padding="28,20,28,16">
+      <Border Grid.Row="0" Background="#121212" BorderBrush="#7C3AED" BorderThickness="0,0,0,1" Padding="28,20,28,16">
         <Grid>
           <StackPanel VerticalAlignment="Center">
-            <TextBlock Text="RAMSOLIGHT" FontFamily="Bahnschrift SemiBold Condensed, Segoe UI" FontSize="34" FontWeight="Bold" Foreground="White"/>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Text="RAMSOHUBSTUDIO" FontFamily="Bahnschrift SemiBold Condensed, Segoe UI" FontSize="34" FontWeight="Bold" Foreground="White"/>
+              <Border x:Name="AdminBadge" Visibility="Collapsed" Background="#2B1E4A" BorderBrush="#7C3AED" BorderThickness="1" CornerRadius="4" Padding="8,2" Margin="12,0,0,4" VerticalAlignment="Bottom">
+                <TextBlock Text="ADMIN" Foreground="#C4B5FD" FontSize="10" FontWeight="Bold"/>
+              </Border>
+            </StackPanel>
             <TextBlock x:Name="Subtitle" FontSize="12" FontWeight="SemiBold" Foreground="#9A9A9A" Margin="2,2,0,0"/>
           </StackPanel>
           <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -363,7 +369,7 @@ $MainXaml = @'
     <!-- JANELA DE AVISO / TERMOS -->
     <Grid x:Name="Overlay" Visibility="Collapsed" Background="#E6000000">
       <Border Width="660" MaxHeight="620" VerticalAlignment="Center" HorizontalAlignment="Center"
-              Background="#1B1B1B" BorderBrush="#C8102E" BorderThickness="1" CornerRadius="8" Padding="28,24">
+              Background="#1B1B1B" BorderBrush="#7C3AED" BorderThickness="1" CornerRadius="8" Padding="28,24">
         <Grid>
           <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
@@ -386,29 +392,80 @@ $MainXaml = @'
 '@
 
 # ---------------------------------------------------------------------
-#  UTILITARIOS
+#  UTILITARIOS E PERMISSAO DE ADMINISTRADOR
 # ---------------------------------------------------------------------
 function Show-Error($err) {
     try {
         New-Item -ItemType Directory -Force -Path $AppData | Out-Null
         Add-Content -Path (Join-Path $AppData 'erro.log') -Value ("[{0}] {1}`r`n{2}`r`n" -f (Get-Date), $err, $err.ScriptStackTrace)
     } catch {}
-    [void][System.Windows.MessageBox]::Show("Ocorreu um erro:`n`n$($err.Exception.Message)", 'RamsoLight Launcher', 'OK', 'Error')
+    [void][System.Windows.MessageBox]::Show("Ocorreu um erro:`n`n$($err.Exception.Message)", 'RamsoLauncher', 'OK', 'Error')
 }
 
 function Esc([string]$s) { [System.Security.SecurityElement]::Escape($s) }
 function New-El([string]$xaml) { [System.Windows.Markup.XamlReader]::Parse($xaml) }
 function Get-Brush([string]$hex) { (New-Object System.Windows.Media.BrushConverter).ConvertFromString($hex) }
 
+function Test-IsAdmin {
+    try {
+        $id = [Security.Principal.WindowsIdentity]::GetCurrent()
+        $pr = New-Object Security.Principal.WindowsPrincipal($id)
+        return $pr.IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
+    } catch { return $false }
+}
+
+function Restart-AsAdmin {
+    try {
+        Save-Settings
+        $argStr = "-NoProfile -ExecutionPolicy Bypass -STA -WindowStyle Hidden -File `"$PSCommandPath`""
+        Start-Process -FilePath 'powershell.exe' -ArgumentList $argStr -Verb RunAs
+        if ($window) { $window.Close() }
+    } catch {
+        Show-Overlay 'Elevação cancelada' "Não foi possível reiniciar como administrador.`n`n$($_.Exception.Message)" 'OK' $null $null $null
+    }
+}
+
 function ConvertTo-SafeVersion([string]$v) {
     $clean = ($v -replace '^[vV]', '').Trim()
-    $parts = $clean -split '\.'
-    if ($parts.Count -eq 1 -and $parts[0] -match '^\d+$') { $clean = "$clean.0" }
-    try { return [version]$clean } catch { return [version]'0.0' }
+    $m = [regex]::Match($clean, '\d+(\.\d+){0,3}')
+    if (-not $m.Success) { return [version]'0.0' }
+    $num = $m.Value
+    if ($num -notmatch '\.') { $num = "$num.0" }
+    try { return [version]$num } catch { return [version]'0.0' }
 }
 
 # ---------------------------------------------------------------------
-#  PLUGINS, CONFIGURACOES INDIVIDUAIS E ESTADO
+#  METADADOS DE PLATAFORMA E TIPO DE INSTALACAO
+# ---------------------------------------------------------------------
+function Get-PluginPlatform($p) {
+    if ($p -and $p.platform) { return ([string]$p.platform).Trim().ToLowerInvariant() }
+    return 'grandma2'
+}
+
+function Get-PluginInstallType($p) {
+    if ($p -and $p.installType) { return ([string]$p.installType).Trim().ToLowerInvariant() }
+    return 'gma2-plugin'
+}
+
+function Get-PluginTarget($p) {
+    if ($p -and $p.target) { return ([string]$p.target).Trim().ToLowerInvariant() }
+    return 'plugins'
+}
+
+function Test-PluginRequiresAdmin($p) {
+    return [bool]($p -and $p.requiresAdmin -eq $true)
+}
+
+function Get-PluginPlatformLabel($p) {
+    switch (Get-PluginPlatform $p) {
+        'grandma2' { return 'GRANDMA2' }
+        'resolume' { return 'RESOLUME' }
+        default    { return (Get-PluginPlatform $p).ToUpperInvariant() }
+    }
+}
+
+# ---------------------------------------------------------------------
+#  LEITURA DE PACOTES (.RLP / .ZIP) E PASTAS
 # ---------------------------------------------------------------------
 function Find-ZipEntry($zip, [string]$fileName) {
     $norm = $fileName.Replace('\', '/').TrimStart('/').ToLowerInvariant()
@@ -459,6 +516,27 @@ function Copy-ZipEntryToFile([string]$zipPath, [string]$fileName, [string]$destP
     } finally { $zip.Dispose() }
 }
 
+function Get-PluginFileHash($plugin, [string]$relName) {
+    $sha = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        if ($plugin.IsPackage) {
+            $zip = [System.IO.Compression.ZipFile]::OpenRead($plugin.PackagePath)
+            try {
+                $entry = Find-ZipEntry $zip $relName
+                if (-not $entry) { throw "Arquivo '$relName' não encontrado no pacote." }
+                $stream = $entry.Open()
+                try { $bytes = $sha.ComputeHash($stream) }
+                finally { $stream.Dispose() }
+            } finally { $zip.Dispose() }
+        } else {
+            $stream = [System.IO.File]::OpenRead((Join-Path $plugin.Dir $relName))
+            try { $bytes = $sha.ComputeHash($stream) }
+            finally { $stream.Dispose() }
+        }
+        return ([System.BitConverter]::ToString($bytes) -replace '-', '').ToUpperInvariant()
+    } finally { $sha.Dispose() }
+}
+
 function Test-PluginFile($plugin, [string]$relName) {
     if (-not $plugin -or -not $relName) { return $false }
     if ($plugin.IsPackage) {
@@ -477,10 +555,12 @@ function Read-PluginText($plugin, [string]$relName) {
 }
 
 function Copy-PluginFile($plugin, [string]$relName, [string]$destPath) {
+    $parent = Split-Path -Path $destPath -Parent
+    if ($parent -and -not (Test-Path $parent)) { New-Item -ItemType Directory -Force -Path $parent | Out-Null }
     if ($plugin.IsPackage) {
         Copy-ZipEntryToFile $plugin.PackagePath $relName $destPath
     } else {
-        Copy-Item -Path (Join-Path $plugin.Dir $relName) -Destination $destPath -Force
+        Copy-Item -LiteralPath (Join-Path $plugin.Dir $relName) -Destination $destPath -Force
     }
 }
 
@@ -553,11 +633,23 @@ function Invoke-ImportPlugin {
             if (-not $meta.id -or -not $meta.name -or -not $meta.files) {
                 throw 'plugin.json incompleto (faltando id, name ou files).'
             }
-            if (-not (Test-ZipEntry $file $meta.files.template)) {
-                throw "Modelo Lua ($($meta.files.template)) não encontrado no pacote."
-            }
-            if (-not (Test-ZipEntry $file $meta.files.xml)) {
-                throw "Arquivo XML ($($meta.files.xml)) não encontrado no pacote."
+            $itype = Get-PluginInstallType $meta
+            if ($itype -eq 'copy') {
+                if (-not $meta.files.items -or $meta.files.items.Count -eq 0) {
+                    throw 'Pacote copy sem lista files.items.'
+                }
+                foreach ($it in $meta.files.items) {
+                    if (-not (Test-ZipEntry $file $it.src)) {
+                        throw "Arquivo '$($it.src)' não encontrado no pacote."
+                    }
+                }
+            } else {
+                if (-not (Test-ZipEntry $file $meta.files.template)) {
+                    throw "Modelo Lua ($($meta.files.template)) não encontrado no pacote."
+                }
+                if (-not (Test-ZipEntry $file $meta.files.xml)) {
+                    throw "Arquivo XML ($($meta.files.xml)) não encontrado no pacote."
+                }
             }
             $destFile = Join-Path $pDir $fname
             Copy-Item -Path $file -Destination $destFile -Force
@@ -572,17 +664,16 @@ function Invoke-ImportPlugin {
     Update-Status
 
     $lines = @()
-    if ($okList.Count -gt 0) {
-        $lines += "Importados com sucesso:`n- " + ($okList -join "`n- ")
-    }
-    if ($errList.Count -gt 0) {
-        $lines += "Ignorados por erro:`n- " + ($errList -join "`n- ")
-    }
+    if ($okList.Count -gt 0) { $lines += "Importados com sucesso:`n- " + ($okList -join "`n- ") }
+    if ($errList.Count -gt 0) { $lines += "Ignorados por erro:`n- " + ($errList -join "`n- ") }
     if ($lines.Count -gt 0) {
         Show-Overlay 'Importação de plugins' ($lines -join "`n`n") 'OK' $null $null $null
     }
 }
 
+# ---------------------------------------------------------------------
+#  CONFIGURACOES INDIVIDUAIS
+# ---------------------------------------------------------------------
 function Read-Settings {
     if (Test-Path $SettingsFile) {
         try { return (Get-Content -Raw -Encoding UTF8 -Path $SettingsFile | ConvertFrom-Json) } catch {}
@@ -606,7 +697,6 @@ function Initialize-AllValues {
         }
     }
     elseif ($script:Settings.values -and $script:Settings.pluginId) {
-        # Migracao automatica do formato antigo (v0.1) para configuracoes individuais
         $map = @{}
         foreach ($vProp in $script:Settings.values.PSObject.Properties) {
             $map[$vProp.Name] = $vProp.Value
@@ -635,6 +725,9 @@ function Save-Settings {
         destVersion   = $script:Dest.VersionName
         destDrive     = $script:Dest.Drive
         destFolder    = $script:Dest.Folder
+        resDestType   = $script:Dest.ResType
+        resRoot       = $script:Dest.ResRoot
+        resFolder     = $script:Dest.ResFolder
         pluginValues  = $script:AllValues
     }
     ($obj | ConvertTo-Json -Depth 6) | Set-Content -Path $SettingsFile -Encoding UTF8
@@ -659,6 +752,33 @@ function Initialize-Values {
     $script:AllValues[$script:Plugin.id] = $script:Values
 }
 
+# ---------------------------------------------------------------------
+#  DETECCAO DE SOFTWARES (GRANDMA2 & RESOLUME ARENA)
+# ---------------------------------------------------------------------
+function Get-PluginOutputFiles($plugin, [string]$destPath) {
+    $out = @()
+    if (-not $plugin -or -not $destPath) { return $out }
+    $itype = Get-PluginInstallType $plugin
+    if ($itype -eq 'copy') {
+        if ($plugin.files -and $plugin.files.items) {
+            foreach ($it in $plugin.files.items) {
+                $out += (Join-Path $destPath $it.dest)
+            }
+        }
+    } else {
+        if ($plugin.files -and $plugin.files.outLua) { $out += (Join-Path $destPath $plugin.files.outLua) }
+        if ($plugin.files -and $plugin.files.outXml) { $out += (Join-Path $destPath $plugin.files.outXml) }
+    }
+    return $out
+}
+
+function Test-PluginInstalledAt($plugin, [string]$destPath) {
+    foreach ($f in (Get-PluginOutputFiles $plugin $destPath)) {
+        if (Test-Path -LiteralPath $f) { return $true }
+    }
+    return $false
+}
+
 function Get-Ma2Versions($plugin) {
     $res = @()
     if (Test-Path $Ma2Base) {
@@ -667,8 +787,8 @@ function Get-Ma2Versions($plugin) {
             $pl = Join-Path $d.FullName 'plugins'
             $sort = ConvertTo-SafeVersion $v
             $installed = $false
-            if ($plugin -and $plugin.files -and $plugin.files.outLua) {
-                $installed = Test-Path (Join-Path $pl $plugin.files.outLua)
+            if ($plugin -and (Get-PluginPlatform $plugin) -eq 'grandma2') {
+                $installed = Test-PluginInstalledAt $plugin $pl
             }
             $res += [pscustomobject]@{
                 Name       = $d.Name
@@ -680,6 +800,103 @@ function Get-Ma2Versions($plugin) {
             }
         }
     }
+    return @($res | Sort-Object Sort -Descending)
+}
+
+function Get-ResolumePluginsDir {
+    $docs = [Environment]::GetFolderPath('MyDocuments')
+    return (Join-Path $docs 'Resolume Arena\Extra Effects')
+}
+
+function Get-ResolumeInstallations($plugin) {
+    $candidates = @()
+    $pf86 = [Environment]::GetEnvironmentVariable('ProgramFiles(x86)')
+    foreach ($base in @($env:ProgramFiles, $pf86)) {
+        if (-not $base) { continue }
+        $direct = Join-Path $base 'Resolume Arena'
+        if (Test-Path -LiteralPath $direct -PathType Container) { $candidates += $direct }
+        try {
+            foreach ($dir in (Get-ChildItem -LiteralPath $base -Directory -Filter 'Resolume Arena*' -ErrorAction SilentlyContinue)) {
+                $candidates += $dir.FullName
+            }
+        } catch {}
+    }
+
+    # Consulta tambem o Registro do Windows (para instalacoes fora de C:\Program Files)
+    $regPaths = @(
+        'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+    )
+    foreach ($rp in $regPaths) {
+        try {
+            foreach ($item in (Get-ItemProperty -Path $rp -ErrorAction SilentlyContinue)) {
+                if ($item.DisplayName -like '*Resolume Arena*') {
+                    if ($item.InstallLocation -and (Test-Path -LiteralPath $item.InstallLocation -PathType Container)) {
+                        $candidates += $item.InstallLocation.TrimEnd('\')
+                    } elseif ($item.DisplayIcon) {
+                        $iconPath = ($item.DisplayIcon -split ',')[0].Trim('"')
+                        if ($iconPath -and (Test-Path -LiteralPath $iconPath -PathType Leaf)) {
+                            $candidates += (Split-Path -Path $iconPath -Parent)
+                        }
+                    }
+                }
+            }
+        } catch {}
+    }
+
+    $res = @()
+    $seen = @{}
+    $pluginsDir = Get-ResolumePluginsDir
+    $targetKind = 'plugins'
+    if ($plugin -and (Get-PluginPlatform $plugin) -eq 'resolume') {
+        $targetKind = Get-PluginTarget $plugin
+    }
+
+    foreach ($p in $candidates) {
+        if (-not $p) { continue }
+        $clean = $p.TrimEnd('\')
+        $key = $clean.ToLowerInvariant()
+        if ($seen.ContainsKey($key)) { continue }
+        if (-not (Test-Path -LiteralPath $clean -PathType Container)) { continue }
+
+        $exe = Join-Path $clean 'Arena.exe'
+        $gui = Join-Path $clean 'docs\gui'
+        if (-not (Test-Path -LiteralPath $exe -PathType Leaf) -and -not (Test-Path -LiteralPath $gui -PathType Container)) {
+            continue
+        }
+        $seen[$key] = $true
+
+        $ver = 'Não identificada'
+        if (Test-Path -LiteralPath $exe -PathType Leaf) {
+            try {
+                $vi = (Get-Item -LiteralPath $exe).VersionInfo
+                if ($vi.ProductVersion) { $ver = $vi.ProductVersion.Trim() }
+                elseif ($vi.FileVersion) { $ver = $vi.FileVersion.Trim() }
+            } catch {}
+        }
+
+        $checkDir = $pluginsDir
+        if ($targetKind -eq 'gui') { $checkDir = $gui }
+        elseif ($targetKind -eq 'install') { $checkDir = $clean }
+
+        $installed = $false
+        if ($plugin -and (Get-PluginPlatform $plugin) -eq 'resolume') {
+            $installed = Test-PluginInstalledAt $plugin $checkDir
+        }
+
+        $res += [pscustomobject]@{
+            Name       = [System.IO.Path]::GetFileName($clean)
+            Root       = $clean
+            Version    = $ver
+            Exe        = $(if (Test-Path -LiteralPath $exe -PathType Leaf) { $exe } else { $null })
+            GuiDir     = $gui
+            HasGui     = (Test-Path -LiteralPath $gui -PathType Container)
+            PluginsDir = $pluginsDir
+            Sort       = (ConvertTo-SafeVersion $ver)
+            Installed  = $installed
+        }
+    }
+
     return @($res | Sort-Object Sort -Descending)
 }
 
@@ -700,11 +917,22 @@ function Get-UsbDrives {
 }
 
 function Update-Versions {
-    $script:Versions  = @(Get-Ma2Versions $script:Plugin)
-    $script:UsbDrives = @(Get-UsbDrives)
+    $script:Versions         = @(Get-Ma2Versions $script:Plugin)
+    $script:ResolumeInstalls = @(Get-ResolumeInstallations $script:Plugin)
+    $script:UsbDrives        = @(Get-UsbDrives)
+
     $script:Dest.Version = $null
     if ($script:Dest.VersionName) {
         $script:Dest.Version = $script:Versions | Where-Object { $_.Name -eq $script:Dest.VersionName } | Select-Object -First 1
+    }
+
+    $script:Dest.ResInstall = $null
+    if ($script:Dest.ResRoot) {
+        $script:Dest.ResInstall = $script:ResolumeInstalls | Where-Object { $_.Root -eq $script:Dest.ResRoot } | Select-Object -First 1
+    }
+    if (-not $script:Dest.ResInstall -and $script:ResolumeInstalls.Count -eq 1) {
+        $script:Dest.ResInstall = $script:ResolumeInstalls[0]
+        $script:Dest.ResRoot = $script:ResolumeInstalls[0].Root
     }
 }
 
@@ -713,15 +941,38 @@ function Open-Ma2BaseFolder {
         Start-Process explorer.exe $Ma2Base
     } else {
         $parent = Split-Path -Path $Ma2Base -Parent
-        if (Test-Path $parent) {
-            Start-Process explorer.exe $parent
-        } else {
-            Show-Overlay 'Pasta não encontrada' "A pasta base do grandMA2 ainda não existe neste computador:`n$Ma2Base`n`nAbra o grandMA2 onPC pelo menos uma vez para que ela seja criada." 'OK' $null $null $null
-        }
+        if (Test-Path $parent) { Start-Process explorer.exe $parent }
+        else { Show-Overlay 'Pasta não encontrada' "A pasta base do grandMA2 ainda não existe neste computador:`n$Ma2Base`n`nAbra o grandMA2 onPC pelo menos uma vez para que ela seja criada." 'OK' $null $null $null }
     }
 }
 
-function Get-DestPath {
+function Open-FolderSafe([string]$path, [string]$label) {
+    if ($path -and (Test-Path -LiteralPath $path)) {
+        Start-Process explorer.exe $path
+    } else {
+        Show-Overlay 'Pasta não encontrada' "A pasta $label não existe neste caminho:`n$path" 'OK' $null $null $null
+    }
+}
+
+function Get-DestPathFor($plugin) {
+    $plat = Get-PluginPlatform $plugin
+    if ($plat -eq 'resolume') {
+        if ($script:Dest.ResType -eq 'dir') {
+            if ($script:Dest.ResFolder -and $script:Dest.ResFolder.Trim()) {
+                return $script:Dest.ResFolder.Trim().Trim('"').TrimEnd('\')
+            }
+            return $null
+        }
+        $target = Get-PluginTarget $plugin
+        if ($target -eq 'plugins') { return (Get-ResolumePluginsDir) }
+        if ($script:Dest.ResInstall) {
+            if ($target -eq 'gui') { return $script:Dest.ResInstall.GuiDir }
+            if ($target -eq 'install') { return $script:Dest.ResInstall.Root }
+            return $script:Dest.ResInstall.PluginsDir
+        }
+        return $null
+    }
+
     switch ($script:Dest.Type) {
         'pc'  { if ($script:Dest.Version) { return $script:Dest.Version.PluginsDir } }
         'usb' { if ($script:Dest.Drive -and (Test-Path ($script:Dest.Drive + ':\'))) { return ($script:Dest.Drive + ':\grandMA2\plugins') } }
@@ -730,11 +981,8 @@ function Get-DestPath {
     return $null
 }
 
-function Test-PluginInstalledAt($plugin, [string]$destPath) {
-    if (-not $plugin -or -not $destPath) { return $false }
-    $lua = Join-Path $destPath $plugin.files.outLua
-    $xml = Join-Path $destPath $plugin.files.outXml
-    return ((Test-Path $lua) -or (Test-Path $xml))
+function Get-DestPath {
+    return (Get-DestPathFor $script:Plugin)
 }
 
 function ConvertTo-LuaValue($opt, $val) {
@@ -772,14 +1020,29 @@ function Get-Readiness {
         $rows += New-Row 'Plugin selecionado' 'nenhum (clique em Configurar na Biblioteca)' 'warn'
         $reason = 'Selecione um plugin na Biblioteca'
     } else {
-        $rows += New-Row 'Plugin selecionado' ("{0} v{1}" -f $p.name, $p.version) 'ok'
+        $plat = Get-PluginPlatform $p
+        $itype = Get-PluginInstallType $p
+        $rows += New-Row 'Plugin selecionado' ("{0} v{1} ({2})" -f $p.name, $p.version, (Get-PluginPlatformLabel $p)) 'ok'
 
-        $tplOk = Test-PluginFile $p $p.files.template
-        $xmlOk = Test-PluginFile $p $p.files.xml
-        if ($tplOk) { $rows += New-Row 'Modelo do plugin' $p.files.template 'ok' }
-        else { $rows += New-Row 'Modelo do plugin' 'não encontrado' 'err'; if (-not $reason) { $reason = 'Arquivo do plugin não encontrado' } }
-        if ($xmlOk) { $rows += New-Row 'Cadastro do plugin (XML)' $p.files.xml 'ok' }
-        else { $rows += New-Row 'Cadastro do plugin (XML)' 'não encontrado' 'err'; if (-not $reason) { $reason = 'Arquivo do plugin não encontrado' } }
+        if ($itype -eq 'copy') {
+            $missingFiles = @()
+            foreach ($it in $p.files.items) {
+                if (-not (Test-PluginFile $p $it.src)) { $missingFiles += $it.src }
+            }
+            if ($missingFiles.Count -eq 0) {
+                $rows += New-Row 'Arquivos do pacote' ("{0} arquivo(s) verificado(s)" -f $p.files.items.Count) 'ok'
+            } else {
+                $rows += New-Row 'Arquivos do pacote' ('faltando: ' + ($missingFiles -join ', ')) 'err'
+                if (-not $reason) { $reason = 'Arquivo do pacote não encontrado' }
+            }
+        } else {
+            $tplOk = Test-PluginFile $p $p.files.template
+            $xmlOk = Test-PluginFile $p $p.files.xml
+            if ($tplOk) { $rows += New-Row 'Modelo do plugin' $p.files.template 'ok' }
+            else { $rows += New-Row 'Modelo do plugin' 'não encontrado' 'err'; if (-not $reason) { $reason = 'Arquivo do plugin não encontrado' } }
+            if ($xmlOk) { $rows += New-Row 'Cadastro do plugin (XML)' $p.files.xml 'ok' }
+            else { $rows += New-Row 'Cadastro do plugin (XML)' 'não encontrado' 'err'; if (-not $reason) { $reason = 'Arquivo do plugin não encontrado' } }
+        }
 
         $missing = @()
         foreach ($s in $p.sections) {
@@ -791,13 +1054,37 @@ function Get-Readiness {
         }
         if ($missing.Count -eq 0) { $rows += New-Row 'Configuração do plugin' 'completa' 'ok' }
         else { $rows += New-Row 'Configuração do plugin' ('preencha: ' + ($missing -join ', ')) 'err'; if (-not $reason) { $reason = 'Preencha: ' + ($missing -join ', ') } }
+
+        if ($plat -eq 'resolume') {
+            if ($script:ResolumeInstalls.Count -gt 0) {
+                $names = ($script:ResolumeInstalls | ForEach-Object { $_.Version }) -join ', '
+                $rows += New-Row 'Resolume Arena' ("{0} encontrada(s): {1}" -f $script:ResolumeInstalls.Count, $names) 'ok'
+            } else {
+                $rows += New-Row 'Resolume Arena' 'nenhuma instalação detectada (use Outra pasta)' 'warn'
+            }
+            if (Test-PluginRequiresAdmin $p) {
+                if (Test-IsAdmin) { $rows += New-Row 'Permissão de administrador' 'ativa' 'ok' }
+                else { $rows += New-Row 'Permissão de administrador' 'será solicitada ao instalar' 'warn' }
+            }
+        } else {
+            if ($script:Versions.Count -gt 0) {
+                $names = ($script:Versions | ForEach-Object { $_.Version }) -join ', '
+                $rows += New-Row 'grandMA2 onPC' ("{0} encontrada(s): {1}" -f $script:Versions.Count, $names) 'ok'
+            } else {
+                $rows += New-Row 'grandMA2 onPC' 'nenhuma versão neste PC (use pendrive ou outra pasta)' 'warn'
+            }
+        }
     }
 
-    if ($script:Versions.Count -gt 0) {
-        $names = ($script:Versions | ForEach-Object { $_.Version }) -join ', '
-        $rows += New-Row 'grandMA2 onPC' ("{0} encontrada(s): {1}" -f $script:Versions.Count, $names) 'ok'
-    } else {
-        $rows += New-Row 'grandMA2 onPC' 'nenhuma versão neste PC (use pendrive ou outra pasta)' 'warn'
+    if (-not $p) {
+        if ($script:Versions.Count -gt 0) {
+            $names = ($script:Versions | ForEach-Object { $_.Version }) -join ', '
+            $rows += New-Row 'grandMA2 onPC' ("{0} encontrada(s): {1}" -f $script:Versions.Count, $names) 'ok'
+        }
+        if ($script:ResolumeInstalls.Count -gt 0) {
+            $rnames = ($script:ResolumeInstalls | ForEach-Object { $_.Version }) -join ', '
+            $rows += New-Row 'Resolume Arena' ("{0} encontrada(s): {1}" -f $script:ResolumeInstalls.Count, $rnames) 'ok'
+        }
     }
 
     $dest = Get-DestPath
@@ -817,7 +1104,7 @@ function Invoke-CheckUpdates {
     try {
         [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
         $url = "https://api.github.com/repos/$GithubRepo/releases/latest"
-        $headers = @{ 'User-Agent' = "RamsoLightLauncher/$AppVersion" }
+        $headers = @{ 'User-Agent' = "RamsoLauncher/$AppVersion" }
         $rel = Invoke-RestMethod -Uri $url -Headers $headers -TimeoutSec 12
 
         $latestRaw = ([string]$rel.tag_name).Trim()
@@ -842,7 +1129,7 @@ function Invoke-CheckUpdates {
         }
         $script:RepoUrl = "https://github.com/$GithubRepo"
         if ($status -eq 404) {
-            Show-Overlay 'Nenhuma release encontrada' "Não encontrei nenhuma release publicada em:`ngithub.com/$GithubRepo`n`nPublique uma Release no GitHub (ex: tag v0.3) ou confira se o nome do repositório em `$GithubRepo está correto." 'ABRIR REPOSITÓRIO' 'FECHAR' {
+            Show-Overlay 'Nenhuma release encontrada' "Não encontrei nenhuma release publicada em:`ngithub.com/$GithubRepo`n`nPublique uma Release no GitHub (ex: tag v0.5) ou confira se o nome do repositório em `$GithubRepo está correto." 'ABRIR REPOSITÓRIO' 'FECHAR' {
                 Start-Process $script:RepoUrl
             } $null
         } else {
@@ -1018,17 +1305,24 @@ function Show-Overlay($Title, $Body, $Btn1, $Btn2, $Act1, $Act2) {
 # ---------------------------------------------------------------------
 function Invoke-Uninstall($plugin) {
     if (-not $plugin) { return }
-    $dest = Get-DestPath
+    $dest = Get-DestPathFor $plugin
     if (-not $dest) {
-        Show-Overlay 'Destino não definido' 'Escolha primeiro a versão do grandMA2 onPC, pendrive ou pasta na tela Instalação para saber de onde remover o plugin.' 'IR PARA INSTALAÇÃO' 'CANCELAR' {
+        Show-Overlay 'Destino não definido' 'Escolha primeiro o destino na tela Instalação para saber de onde remover o plugin.' 'IR PARA INSTALAÇÃO' 'CANCELAR' {
             Select-Nav ($script:NavButtons.Count - 2)
         } $null
         return
     }
 
-    $luaOut = Join-Path $dest $plugin.files.outLua
-    $xmlOut = Join-Path $dest $plugin.files.outXml
-    if (-not (Test-Path $luaOut) -and -not (Test-Path $xmlOut)) {
+    if ((Test-PluginRequiresAdmin $plugin) -and -not (Test-IsAdmin)) {
+        Show-Overlay 'Permissão de administrador necessária' "Para remover '$($plugin.name)' de:`n$dest`n`no Windows exige permissão de administrador. Deseja reiniciar o RamsoLauncher como administrador agora?" 'REINICIAR COMO ADMIN' 'CANCELAR' {
+            Restart-AsAdmin
+        } $null
+        return
+    }
+
+    $files = @(Get-PluginOutputFiles $plugin $dest)
+    $existing = @($files | Where-Object { Test-Path -LiteralPath $_ })
+    if ($existing.Count -eq 0) {
         Show-Overlay 'Plugin não instalado neste destino' "O plugin '$($plugin.name)' não foi encontrado em:`n$dest" 'OK' $null $null $null
         return
     }
@@ -1036,17 +1330,18 @@ function Invoke-Uninstall($plugin) {
     $script:PendingUninstall = @{
         Plugin = $plugin
         Dest   = $dest
-        Files  = @($luaOut, $xmlOut)
+        Files  = $existing
     }
 
-    $msg = "Tem certeza que deseja desinstalar '$($plugin.name)' de:`n$dest`n`nSerão removidos os arquivos $($plugin.files.outLua) e $($plugin.files.outXml). Suas configurações salvas no launcher serão mantidas."
+    $namesList = ($existing | ForEach-Object { [System.IO.Path]::GetFileName($_) }) -join ', '
+    $msg = "Tem certeza que deseja desinstalar '$($plugin.name)' de:`n$dest`n`nSerão removidos: $namesList. Suas configurações salvas no launcher serão mantidas."
     Show-Overlay 'Desinstalar plugin' $msg 'DESINSTALAR' 'CANCELAR' {
         try {
             $info = $script:PendingUninstall
             foreach ($f in $info.Files) {
-                if (Test-Path $f) {
-                    Set-ItemProperty -Path $f -Name IsReadOnly -Value $false
-                    Remove-Item -Path $f -Force
+                if (Test-Path -LiteralPath $f) {
+                    Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false
+                    Remove-Item -LiteralPath $f -Force
                 }
             }
             Update-Versions
@@ -1055,7 +1350,9 @@ function Invoke-Uninstall($plugin) {
             elseif ($script:CurrentPageKind -eq 'install') { Build-DestArea; Update-UninstallInstallBtn }
             Show-Overlay 'Plugin desinstalado' "O plugin '$($info.Plugin.name)' foi removido de:`n$($info.Dest)" 'OK' $null $null $null
         } catch {
-            Show-Overlay 'Não consegui desinstalar' "Erro ao remover os arquivos:`n`n$($_.Exception.Message)`n`nTente executar o launcher como administrador." 'OK' $null $null $null
+            Show-Overlay 'Não consegui desinstalar' "Erro ao remover os arquivos:`n`n$($_.Exception.Message)`n`nTente reiniciar o launcher como administrador." 'REINICIAR COMO ADMIN' 'FECHAR' {
+                Restart-AsAdmin
+            } $null
         }
     } $null
 }
@@ -1068,33 +1365,67 @@ function Render-LibraryCards {
     $script:LibraryListPanel.Children.Clear()
     $filter = ''
     if ($script:LibraryFilterBox) { $filter = $script:LibraryFilterBox.Text.Trim() }
-    $dest = Get-DestPath
 
     $shown = 0
     foreach ($p in $script:PluginList) {
-        if ($filter -and ($p.name -notlike "*$filter*") -and ($p.description -notlike "*$filter*") -and ($p.id -notlike "*$filter*")) {
+        $plat = Get-PluginPlatform $p
+        if ($script:PlatformFilter -ne 'all' -and $plat -ne $script:PlatformFilter) {
+            continue
+        }
+        if ($filter -and ($p.name -notlike "*$filter*") -and ($p.description -notlike "*$filter*") -and ($p.id -notlike "*$filter*") -and ($plat -notlike "*$filter*")) {
             continue
         }
         $shown++
 
-        $vers = @(Get-Ma2Versions $p | Where-Object { $_.Installed })
+        $dest = Get-DestPathFor $p
         $isInstalledDest = Test-PluginInstalledAt $p $dest
+        $isInstalledAny = $isInstalledDest
 
-        if ($vers.Count -gt 0) {
-            $st = 'Instalado no onPC: ' + (($vers | ForEach-Object { $_.Version }) -join ', ')
+        if ($plat -eq 'resolume') {
+            $targetKind = Get-PluginTarget $p
+            $rvers = @()
+            foreach ($ri in $script:ResolumeInstalls) {
+                $checkDir = $ri.PluginsDir
+                if ($targetKind -eq 'gui') { $checkDir = $ri.GuiDir }
+                elseif ($targetKind -eq 'install') { $checkDir = $ri.Root }
+                if (Test-PluginInstalledAt $p $checkDir) { $rvers += $ri }
+            }
+            if ($rvers.Count -gt 0) {
+                $isInstalledAny = $true
+                $st = 'Instalado no Resolume Arena: ' + (($rvers | ForEach-Object { $_.Version }) -join ', ')
+            } elseif ($isInstalledDest) {
+                $st = 'Instalado em: ' + $dest
+            } else {
+                $st = 'Ainda não instalado no Resolume Arena.'
+            }
         } else {
-            $st = 'Ainda não instalado no onPC deste computador.'
-        }
-        if ($dest -and $script:Dest.Type -ne 'pc') {
-            if ($isInstalledDest) { $st += ' | Instalado no destino atual.' }
+            $vers = @()
+            foreach ($v in $script:Versions) {
+                if (Test-PluginInstalledAt $p $v.PluginsDir) { $vers += $v }
+            }
+            if ($vers.Count -gt 0) {
+                $isInstalledAny = $true
+                $st = 'Instalado no onPC: ' + (($vers | ForEach-Object { $_.Version }) -join ', ')
+            } else {
+                $st = 'Ainda não instalado no onPC deste computador.'
+            }
+            if ($dest -and $script:Dest.Type -ne 'pc' -and $isInstalledDest) {
+                $st += ' | Instalado no destino atual.'
+            }
         }
 
         $badges = ''
-        if ($p.SourceLabel) {
-            $badges += "<Border Background='#252525' BorderBrush='#383838' BorderThickness='1' CornerRadius='3' Padding='6,2' Margin='10,0,0,0' VerticalAlignment='Center'><TextBlock Text='$(Esc $p.SourceLabel)' Foreground='#B0B0B0' FontSize='10' FontWeight='Bold'/></Border>"
+        $platLabel = Get-PluginPlatformLabel $p
+        if ($plat -eq 'resolume') {
+            $badges += "<Border Background='#2B1E4A' BorderBrush='#7C3AED' BorderThickness='1' CornerRadius='3' Padding='6,2' Margin='10,0,0,0' VerticalAlignment='Center'><TextBlock Text='$(Esc $platLabel)' Foreground='#C4B5FD' FontSize='10' FontWeight='Bold'/></Border>"
+        } else {
+            $badges += "<Border Background='#2D2218' BorderBrush='#B45309' BorderThickness='1' CornerRadius='3' Padding='6,2' Margin='10,0,0,0' VerticalAlignment='Center'><TextBlock Text='$(Esc $platLabel)' Foreground='#FBBF24' FontSize='10' FontWeight='Bold'/></Border>"
         }
-        if ($isInstalledDest -or $vers.Count -gt 0) {
-            $badges += "<Border Background='#1E3A26' CornerRadius='3' Padding='7,2' Margin='8,0,0,0' VerticalAlignment='Center'><TextBlock Text='INSTALADO' Foreground='#3CCB5A' FontSize='10' FontWeight='Bold'/></Border>"
+        if ($p.SourceLabel) {
+            $badges += "<Border Background='#252525' BorderBrush='#383838' BorderThickness='1' CornerRadius='3' Padding='6,2' Margin='6,0,0,0' VerticalAlignment='Center'><TextBlock Text='$(Esc $p.SourceLabel)' Foreground='#B0B0B0' FontSize='10' FontWeight='Bold'/></Border>"
+        }
+        if ($isInstalledAny) {
+            $badges += "<Border Background='#1E3A26' CornerRadius='3' Padding='7,2' Margin='6,0,0,0' VerticalAlignment='Center'><TextBlock Text='INSTALADO' Foreground='#3CCB5A' FontSize='10' FontWeight='Bold'/></Border>"
         }
 
         $actions = New-Object System.Windows.Controls.StackPanel
@@ -1130,7 +1461,7 @@ function Render-LibraryCards {
         if ($script:PluginList.Count -eq 0) {
             $script:LibraryListPanel.Children.Add((New-Card 'Biblioteca vazia' 'Clique em "Importar .rlp" acima ou coloque pacotes .rlp / pastas de plugin dentro da pasta plugins.' $null)) | Out-Null
         } else {
-            $script:LibraryListPanel.Children.Add((New-Card 'Nenhum plugin encontrado' 'Nenhum plugin corresponde ao filtro digitado.' $null)) | Out-Null
+            $script:LibraryListPanel.Children.Add((New-Card 'Nenhum plugin encontrado' 'Nenhum plugin corresponde ao filtro ou plataforma selecionada.' $null)) | Out-Null
         }
     }
 }
@@ -1139,14 +1470,11 @@ function Show-PluginsPage {
     $PageHost.Children.Clear()
     $PageHost.Children.Add((New-Heading 'Biblioteca de plugins')) | Out-Null
 
-    $destLabel = Get-DestPath
-    if (-not $destLabel) { $destLabel = 'nenhum destino selecionado (defina na aba Instalação)' }
-
     $bar = New-Object System.Windows.Controls.Grid
     $c1 = New-Object System.Windows.Controls.ColumnDefinition; $c1.Width = '*'
     $c2 = New-Object System.Windows.Controls.ColumnDefinition; $c2.Width = 'Auto'
     $bar.ColumnDefinitions.Add($c1); $bar.ColumnDefinitions.Add($c2)
-    $bar.Margin = '0,0,0,12'
+    $bar.Margin = '0,0,0,10'
 
     $tb = New-Object System.Windows.Controls.TextBox
     $tb.Style = $window.FindResource('Input')
@@ -1158,6 +1486,12 @@ function Show-PluginsPage {
     $btnPanel.Orientation = 'Horizontal'
     $btnPanel.Margin = '10,0,0,0'
     [System.Windows.Controls.Grid]::SetColumn($btnPanel, 1)
+
+    $btnImport = New-Button 'Importar .rlp' 'Ghost' $null {
+        param($s, $e)
+        try { Invoke-ImportPlugin } catch { Show-Error $_ }
+    }
+    $btnImport.Margin = '0,0,8,0'
 
     $btnReload = New-Button 'Recarregar biblioteca' 'Ghost' $null {
         param($s, $e)
@@ -1179,12 +1513,6 @@ function Show-PluginsPage {
     }
     $btnOpenFolder.Margin = '8,0,0,0'
 
-    $btnImport = New-Button 'Importar .rlp' 'Ghost' $null {
-        param($s, $e)
-        try { Invoke-ImportPlugin } catch { Show-Error $_ }
-    }
-    $btnImport.Margin = '0,0,8,0'
-
     $btnPanel.Children.Add($btnImport) | Out-Null
     $btnPanel.Children.Add($btnReload) | Out-Null
     $btnPanel.Children.Add($btnOpenFolder) | Out-Null
@@ -1193,7 +1521,28 @@ function Show-PluginsPage {
     $bar.Children.Add($btnPanel) | Out-Null
     $PageHost.Children.Add($bar) | Out-Null
 
-    $info = New-El "<TextBlock $NS Foreground='#8A8A8A' FontSize='12' TextWrapping='Wrap' Margin='2,0,0,12' Text='$(Esc ("Clique em Configurar em qualquer plugin para abrir as opções dele no menu lateral · Total: " + $script:PluginList.Count + " · Destino atual: " + $destLabel))'/>"
+    # Filtros de plataforma
+    $pfBar = New-Object System.Windows.Controls.StackPanel
+    $pfBar.Orientation = 'Horizontal'
+    $pfBar.Margin = '0,0,0,12'
+    $plats = @(
+        @{ k = 'all';      t = 'Todos' },
+        @{ k = 'grandma2'; t = 'grandMA2' },
+        @{ k = 'resolume'; t = 'Resolume Arena' }
+    )
+    foreach ($pl in $plats) {
+        $rb = New-Object System.Windows.Controls.RadioButton
+        $rb.Style = $window.FindResource('Pill')
+        $rb.GroupName = 'platfilter'
+        $rb.Content = $pl.t
+        $rb.Tag = $pl.k
+        $rb.IsChecked = ($script:PlatformFilter -eq $pl.k)
+        $rb.Add_Checked({ param($s, $e) $script:PlatformFilter = $s.Tag; Render-LibraryCards })
+        $pfBar.Children.Add($rb) | Out-Null
+    }
+    $PageHost.Children.Add($pfBar) | Out-Null
+
+    $info = New-El "<TextBlock $NS Foreground='#8A8A8A' FontSize='12' TextWrapping='Wrap' Margin='2,0,0,12' Text='$(Esc ("Clique em Configurar em qualquer item para abrir as opções dele no menu lateral · Total na biblioteca: " + $script:PluginList.Count))'/>"
     $PageHost.Children.Add($info) | Out-Null
 
     $script:LibraryListPanel = New-Object System.Windows.Controls.StackPanel
@@ -1201,7 +1550,7 @@ function Show-PluginsPage {
     Render-LibraryCards
 
     $PageHost.Children.Add((New-Heading 'Como adicionar mais plugins')) | Out-Null
-    $PageHost.Children.Add((New-Card 'Suporte híbrido (.rlp e pastas)' 'Use o botão "Importar .rlp" para adicionar pacotes fechados ou coloque pastas soltas dentro de "plugins\" durante o desenvolvimento. O launcher lê pacotes .rlp diretamente da memória.' $null)) | Out-Null
+    $PageHost.Children.Add((New-Card 'Suporte híbrido (.rlp, .zip e pastas)' 'Use "Importar .rlp" para adicionar pacotes fechados (grandMA2 ou Resolume) ou coloque pastas soltas dentro de "plugins\" durante o desenvolvimento.' $null)) | Out-Null
 }
 
 function Show-SectionPage($section) {
@@ -1231,7 +1580,104 @@ function Show-SectionPage($section) {
     Update-Preview
 }
 
+function Build-ResolumeDestArea {
+    $area = $script:DestArea
+    $area.Children.Clear()
+    $target = Get-PluginTarget $script:Plugin
+
+    if ($script:Dest.ResType -eq 'dir') {
+        $tb = New-Object System.Windows.Controls.TextBox
+        $tb.Style = $window.FindResource('Input')
+        $tb.Width = 300
+        $tb.Text = [string]$script:Dest.ResFolder
+        $tb.Add_TextChanged({ param($s, $e) $script:Dest.ResFolder = $s.Text; Update-Status; Update-UninstallInstallBtn })
+        $btn = New-Button 'Procurar…' 'Ghost' $tb {
+            param($s, $e)
+            $dlg = New-Object System.Windows.Forms.FolderBrowserDialog
+            if ($dlg.ShowDialog() -eq 'OK') { $s.Tag.Text = $dlg.SelectedPath }
+        }
+        $btn.Margin = '8,0,0,0'
+        $row = New-Object System.Windows.Controls.StackPanel
+        $row.Orientation = 'Horizontal'
+        $row.Children.Add($tb) | Out-Null
+        $row.Children.Add($btn) | Out-Null
+        $area.Children.Add((New-Card 'Pasta de destino personalizada' 'Escolha manualmente a pasta de destino para este pacote do Resolume.' $row)) | Out-Null
+        return
+    }
+
+    if ($target -eq 'plugins') {
+        $pDir = Get-ResolumePluginsDir
+        $btnOpenP = New-Button 'Abrir Extra Effects' 'Ghost' $pDir { param($s, $e) Open-FolderSafe $s.Tag 'Extra Effects do Resolume' }
+        $area.Children.Add((New-Card 'Pasta de Plugins do Resolume Arena' ("Destino padrão de efeitos/plugins (FFGL):`n$pDir") $btnOpenP)) | Out-Null
+    }
+
+    if ($script:ResolumeInstalls.Count -eq 0) {
+        $btn = New-Button 'Procurar novamente' 'Ghost' $null { param($s, $e) Update-Versions; Build-DestArea; Update-Status; Update-UninstallInstallBtn }
+        $area.Children.Add((New-Card 'Nenhuma instalação do Resolume Arena encontrada' 'Procurei em Arquivos de Programas e no Registro do Windows. Se o Resolume estiver em outro local, selecione "Outra pasta".' $btn)) | Out-Null
+    } else {
+        $hintTxt = 'Instalações do Resolume Arena detectadas neste computador.'
+        if ($target -eq 'gui') { $hintTxt = 'Escolha a instalação do Resolume Arena onde a tradução (docs\gui) será aplicada.' }
+        $hint = New-El "<TextBlock $NS Foreground='#9A9A9A' FontSize='12' TextWrapping='Wrap' Margin='2,0,0,10' Text='$(Esc $hintTxt)'/>"
+        $area.Children.Add($hint) | Out-Null
+
+        foreach ($ri in $script:ResolumeInstalls) {
+            $tag = ''
+            if ($ri.Installed) { $tag = "<Border Background='#1E3A26' CornerRadius='3' Padding='8,2' Margin='12,0,0,0' VerticalAlignment='Center'><TextBlock Text='instalado' Foreground='#3CCB5A' FontSize='11'/></Border>" }
+            $subPath = $ri.Root
+            if ($target -eq 'gui') { $subPath = $ri.GuiDir }
+            $content = New-El ("<Grid $NS><Grid.ColumnDefinitions><ColumnDefinition Width='*'/><ColumnDefinition Width='Auto'/></Grid.ColumnDefinitions>" +
+                "<StackPanel><StackPanel Orientation='Horizontal'><TextBlock Text='Resolume Arena' Foreground='#8A8A8A' Margin='0,0,10,0' VerticalAlignment='Center'/>" +
+                "<TextBlock Text='$(Esc $ri.Version)' Foreground='#EDEDED' FontSize='16' FontWeight='SemiBold' VerticalAlignment='Center'/>$tag</StackPanel>" +
+                "<TextBlock Text='$(Esc $subPath)' Foreground='#7A7A7A' FontSize='11' Margin='0,3,0,0'/></StackPanel></Grid>")
+            $rb = New-Object System.Windows.Controls.RadioButton
+            $rb.Style = $window.FindResource('SelectRow')
+            $rb.GroupName = 'resolumeinstall'
+            $rb.Content = $content
+            $rb.Tag = $ri
+            if ($script:Dest.ResRoot -eq $ri.Root) { $rb.IsChecked = $true; $script:Dest.ResInstall = $ri }
+            $rb.Add_Checked({ param($s, $e) $script:Dest.ResInstall = $s.Tag; $script:Dest.ResRoot = $s.Tag.Root; Update-Status; Update-UninstallInstallBtn })
+            $area.Children.Add($rb) | Out-Null
+        }
+
+        $btnRow = New-Object System.Windows.Controls.StackPanel
+        $btnRow.Orientation = 'Horizontal'
+        $btnRow.Margin = '0,6,0,0'
+
+        $btnRef = New-Button 'Atualizar lista' 'Ghost' $null { param($s, $e) Update-Versions; Build-DestArea; Update-Status; Update-UninstallInstallBtn }
+        $btnOpenRoot = New-Button 'Abrir pasta do Resolume' 'Ghost' $null {
+            param($s, $e)
+            if ($script:Dest.ResInstall) { Open-FolderSafe $script:Dest.ResInstall.Root 'do Resolume Arena' }
+            elseif ($script:ResolumeInstalls.Count -gt 0) { Open-FolderSafe $script:ResolumeInstalls[0].Root 'do Resolume Arena' }
+        }
+        $btnOpenRoot.Margin = '8,0,0,0'
+
+        $btnOpenGui = New-Button 'Abrir pasta GUI' 'Ghost' $null {
+            param($s, $e)
+            if ($script:Dest.ResInstall) { Open-FolderSafe $script:Dest.ResInstall.GuiDir 'docs\gui do Resolume' }
+            elseif ($script:ResolumeInstalls.Count -gt 0) { Open-FolderSafe $script:ResolumeInstalls[0].GuiDir 'docs\gui do Resolume' }
+        }
+        $btnOpenGui.Margin = '8,0,0,0'
+
+        $btnOpenPlugins = New-Button 'Abrir pasta Plugins' 'Ghost' $null {
+            param($s, $e)
+            Open-FolderSafe (Get-ResolumePluginsDir) 'Extra Effects do Resolume'
+        }
+        $btnOpenPlugins.Margin = '8,0,0,0'
+
+        $btnRow.Children.Add($btnRef) | Out-Null
+        $btnRow.Children.Add($btnOpenRoot) | Out-Null
+        $btnRow.Children.Add($btnOpenGui) | Out-Null
+        $btnRow.Children.Add($btnOpenPlugins) | Out-Null
+        $area.Children.Add($btnRow) | Out-Null
+    }
+}
+
 function Build-DestArea {
+    if ($script:Plugin -and (Get-PluginPlatform $script:Plugin) -eq 'resolume') {
+        Build-ResolumeDestArea
+        return
+    }
+
     $area = $script:DestArea
     $area.Children.Clear()
     switch ($script:Dest.Type) {
@@ -1334,27 +1780,51 @@ function Update-UninstallInstallBtn {
 
 function Show-InstallPage {
     $PageHost.Children.Clear()
-    $PageHost.Children.Add((New-Heading 'Onde instalar')) | Out-Null
+    $plat = 'grandma2'
+    if ($script:Plugin) { $plat = Get-PluginPlatform $script:Plugin }
 
-    $sp = New-Object System.Windows.Controls.StackPanel
-    $sp.Orientation = 'Horizontal'
-    $sp.Margin = '0,0,0,12'
-    $types = @(
-        @{ k = 'pc';  t = 'Este computador (grandMA2 onPC)' },
-        @{ k = 'usb'; t = 'Pendrive' },
-        @{ k = 'dir'; t = 'Outra pasta' }
-    )
-    foreach ($t in $types) {
-        $rb = New-Object System.Windows.Controls.RadioButton
-        $rb.Style = $window.FindResource('Pill')
-        $rb.GroupName = 'desttype'
-        $rb.Content = $t.t
-        $rb.Tag = $t.k
-        $rb.IsChecked = ($script:Dest.Type -eq $t.k)
-        $rb.Add_Checked({ param($s, $e) $script:Dest.Type = $s.Tag; Build-DestArea; Update-Status; Update-UninstallInstallBtn })
-        $sp.Children.Add($rb) | Out-Null
+    if ($plat -eq 'resolume') {
+        $PageHost.Children.Add((New-Heading 'Onde instalar (Resolume Arena)')) | Out-Null
+        $sp = New-Object System.Windows.Controls.StackPanel
+        $sp.Orientation = 'Horizontal'
+        $sp.Margin = '0,0,0,12'
+        $types = @(
+            @{ k = 'arena'; t = 'Resolume Arena (detecção automática)' },
+            @{ k = 'dir';   t = 'Outra pasta' }
+        )
+        foreach ($t in $types) {
+            $rb = New-Object System.Windows.Controls.RadioButton
+            $rb.Style = $window.FindResource('Pill')
+            $rb.GroupName = 'resdesttype'
+            $rb.Content = $t.t
+            $rb.Tag = $t.k
+            $rb.IsChecked = ($script:Dest.ResType -eq $t.k)
+            $rb.Add_Checked({ param($s, $e) $script:Dest.ResType = $s.Tag; Build-DestArea; Update-Status; Update-UninstallInstallBtn })
+            $sp.Children.Add($rb) | Out-Null
+        }
+        $PageHost.Children.Add($sp) | Out-Null
+    } else {
+        $PageHost.Children.Add((New-Heading 'Onde instalar (grandMA2)')) | Out-Null
+        $sp = New-Object System.Windows.Controls.StackPanel
+        $sp.Orientation = 'Horizontal'
+        $sp.Margin = '0,0,0,12'
+        $types = @(
+            @{ k = 'pc';  t = 'Este computador (grandMA2 onPC)' },
+            @{ k = 'usb'; t = 'Pendrive' },
+            @{ k = 'dir'; t = 'Outra pasta' }
+        )
+        foreach ($t in $types) {
+            $rb = New-Object System.Windows.Controls.RadioButton
+            $rb.Style = $window.FindResource('Pill')
+            $rb.GroupName = 'desttype'
+            $rb.Content = $t.t
+            $rb.Tag = $t.k
+            $rb.IsChecked = ($script:Dest.Type -eq $t.k)
+            $rb.Add_Checked({ param($s, $e) $script:Dest.Type = $s.Tag; Build-DestArea; Update-Status; Update-UninstallInstallBtn })
+            $sp.Children.Add($rb) | Out-Null
+        }
+        $PageHost.Children.Add($sp) | Out-Null
     }
-    $PageHost.Children.Add($sp) | Out-Null
 
     $script:DestArea = New-Object System.Windows.Controls.StackPanel
     $PageHost.Children.Add($script:DestArea) | Out-Null
@@ -1371,7 +1841,7 @@ function Show-InstallPage {
             param($s, $e)
             try { Invoke-Uninstall $script:Plugin } catch { Show-Error $_ }
         }
-        $script:UninstallCard = New-Card 'Remover plugin do destino selecionado' 'Apaga os arquivos .lua e .xml deste plugin na pasta de destino escolhida acima.' $btnUn
+        $script:UninstallCard = New-Card 'Remover plugin do destino selecionado' 'Apaga os arquivos instalados deste pacote na pasta de destino escolhida acima.' $btnUn
         $PageHost.Children.Add($script:UninstallCard) | Out-Null
     }
 
@@ -1394,7 +1864,7 @@ function Show-AboutPage {
     $PageHost.Children.Add((New-Card 'Termos de uso (EULA)' 'Projeto não oficial, uso por conta e risco, uso de inteligência artificial e risco de perda de dados.' $b2)) | Out-Null
 
     $PageHost.Children.Add((New-Heading 'Launcher')) | Out-Null
-    $PageHost.Children.Add((New-Card ('RamsoLight Launcher v' + $AppVersion) ("Biblioteca e Central de Plugins para grandMA2.`nConfigurações individuais salvas em: $SettingsFile") $null)) | Out-Null
+    $PageHost.Children.Add((New-Card ('RamsoLauncher v' + $AppVersion) ("RamsoHubStudio · Central de ferramentas para iluminação e vídeo.`nConfigurações individuais salvas em: $SettingsFile") $null)) | Out-Null
 }
 
 function Show-Page($item) {
@@ -1446,7 +1916,7 @@ function Build-Nav {
     Add-NavItem @{ title = 'Biblioteca'; icon = [string][char]0xE8F1; kind = 'plugins' } $i
 
     if ($script:Plugin) {
-        $hdr = New-El "<Border $NS BorderBrush='#262626' BorderThickness='0,1,0,0' Margin='6,8,6,6' Padding='8,10,0,2'><TextBlock Text='$(Esc $script:Plugin.name.ToUpper())' FontSize='11' FontWeight='Bold' Foreground='#C8102E'/></Border>"
+        $hdr = New-El "<Border $NS BorderBrush='#262626' BorderThickness='0,1,0,0' Margin='6,8,6,6' Padding='8,10,0,2'><TextBlock Text='$(Esc $script:Plugin.name.ToUpper())' FontSize='11' FontWeight='Bold' Foreground='#A78BFA'/></Border>"
         $NavPanel.Children.Add($hdr) | Out-Null
 
         foreach ($s in $script:Plugin.sections) {
@@ -1465,14 +1935,30 @@ function Build-Nav {
     Add-NavItem @{ title = 'Sobre'; icon = [string][char]0xE946; kind = 'about' } $i
 
     if ($script:Plugin) {
-        $Subtitle.Text = ('v{0}  ·  Configurando: {1}  ·  Biblioteca de plugins para grandMA2' -f $AppVersion, $script:Plugin.name)
+        $Subtitle.Text = ('v{0}  ·  Configurando: {1}  ·  RamsoLauncher' -f $AppVersion, $script:Plugin.name)
     } else {
-        $Subtitle.Text = ('v{0}  ·  Biblioteca de plugins para grandMA2' -f $AppVersion)
+        $Subtitle.Text = ('v{0}  ·  RamsoLauncher  ·  Central para iluminação e vídeo' -f $AppVersion)
     }
 }
 
 function Select-Nav([int]$i) {
     if ($i -ge 0 -and $i -lt $script:NavButtons.Count) { $script:NavButtons[$i].IsChecked = $true }
+}
+
+function Update-InstalledFlags {
+    foreach ($v in $script:Versions) {
+        $v.Installed = ($null -ne $script:Plugin -and (Get-PluginPlatform $script:Plugin) -eq 'grandma2' -and (Test-PluginInstalledAt $script:Plugin $v.PluginsDir))
+    }
+    $targetKind = 'plugins'
+    if ($script:Plugin -and (Get-PluginPlatform $script:Plugin) -eq 'resolume') {
+        $targetKind = Get-PluginTarget $script:Plugin
+    }
+    foreach ($ri in $script:ResolumeInstalls) {
+        $checkDir = $ri.PluginsDir
+        if ($targetKind -eq 'gui') { $checkDir = $ri.GuiDir }
+        elseif ($targetKind -eq 'install') { $checkDir = $ri.Root }
+        $ri.Installed = ($null -ne $script:Plugin -and (Get-PluginPlatform $script:Plugin) -eq 'resolume' -and (Test-PluginInstalledAt $script:Plugin $checkDir))
+    }
 }
 
 function Clear-ActivePlugin {
@@ -1482,7 +1968,7 @@ function Clear-ActivePlugin {
     }
     $script:Plugin = $null
     $script:Values = @{}
-    Update-Versions
+    Update-InstalledFlags
     Build-Nav
     Update-Status
     Select-Nav 0
@@ -1495,13 +1981,13 @@ function Set-ActivePlugin($p) {
     }
     $script:Plugin = $p
     Initialize-Values
-    Update-Versions
+    Update-InstalledFlags
     Build-Nav
     Update-Status
 }
 
 # ---------------------------------------------------------------------
-#  INSTALACAO
+#  INSTALACAO (GRANDMA2 E COPY / RESOLUME)
 # ---------------------------------------------------------------------
 function Invoke-Install {
     $r = Get-Readiness
@@ -1511,32 +1997,77 @@ function Invoke-Install {
     }
     $p = $script:Plugin
     $dest = Get-DestPath
-    try {
-        if (-not (Test-Path $dest)) { New-Item -ItemType Directory -Force -Path $dest | Out-Null }
-        $luaOut = Join-Path $dest $p.files.outLua
-        $xmlOut = Join-Path $dest $p.files.outXml
-        foreach ($f in @($luaOut, $xmlOut)) {
-            if (Test-Path $f) { Set-ItemProperty -Path $f -Name IsReadOnly -Value $false }
-        }
-        $lua = Build-Lua
-        [System.IO.File]::WriteAllText($luaOut, $lua, (New-Object System.Text.UTF8Encoding($false)))
-        Copy-PluginFile $p $p.files.xml $xmlOut
-        Set-ItemProperty -Path $luaOut -Name IsReadOnly -Value $true
-        Save-Settings
-        Update-Versions
-        Update-Status
-        if ($script:CurrentPageKind -eq 'plugins') { Render-LibraryCards }
-        elseif ($script:CurrentPageKind -eq 'install') { Build-DestArea; Update-UninstallInstallBtn }
 
-        $script:LastDest = $dest
-        $msg = "Plugin gravado em:`n$dest`n`nArquivos: $($p.files.outLua) e $($p.files.outXml)`n`nPRÓXIMO PASSO`nAbra o grandMA2 e importe o plugin '$($p.name)' na janela de Plugins, em um slot vazio. O passo a passo está no README.md.`n`nO arquivo .lua ficou protegido contra alteração acidental. Para mudar as opções, use este launcher de novo."
-        Show-Overlay 'Instalado com sucesso' $msg 'OK' 'ABRIR PASTA' {
-            if ($SwClose.IsChecked) { $window.Close() }
-        } {
-            Start-Process explorer.exe $script:LastDest
+    if ((Test-PluginRequiresAdmin $p) -and -not (Test-IsAdmin)) {
+        Show-Overlay 'Permissão de administrador necessária' "O pacote '$($p.name)' grava arquivos em uma pasta protegida do Windows:`n$dest`n`nDeseja reiniciar o RamsoLauncher como administrador agora?" 'REINICIAR COMO ADMIN' 'CANCELAR' {
+            Restart-AsAdmin
+        } $null
+        return
+    }
+
+    $itype = Get-PluginInstallType $p
+    try {
+        if (-not (Test-Path -LiteralPath $dest)) { New-Item -ItemType Directory -Force -Path $dest | Out-Null }
+
+        if ($itype -eq 'copy') {
+            $copiedNames = @()
+            foreach ($it in $p.files.items) {
+                $outFile = Join-Path $dest $it.dest
+                if (Test-Path -LiteralPath $outFile) {
+                    Set-ItemProperty -LiteralPath $outFile -Name IsReadOnly -Value $false
+                }
+                Copy-PluginFile $p $it.src $outFile
+                $srcHash = Get-PluginFileHash $p $it.src
+                $dstHash = (Get-FileHash -LiteralPath $outFile -Algorithm SHA256).Hash.ToUpperInvariant()
+                if ($srcHash -ne $dstHash) {
+                    throw "A verificação SHA-256 falhou para '$($it.dest)'."
+                }
+                $copiedNames += $it.dest
+            }
+
+            Save-Settings
+            Update-Versions
+            Update-Status
+            if ($script:CurrentPageKind -eq 'plugins') { Render-LibraryCards }
+            elseif ($script:CurrentPageKind -eq 'install') { Build-DestArea; Update-UninstallInstallBtn }
+
+            $script:LastDest = $dest
+            $postNote = 'Instalação concluída e verificada por SHA-256.'
+            if ($p.postInstallNote) { $postNote = [string]$p.postInstallNote }
+            $msg = "Arquivos gravados em:`n$dest`n`nItens: $($copiedNames -join ', ')`nIntegridade: verificada (SHA-256)`n`nPRÓXIMO PASSO`n$postNote"
+            Show-Overlay 'Instalado com sucesso' $msg 'OK' 'ABRIR PASTA' {
+                if ($SwClose.IsChecked) { $window.Close() }
+            } {
+                Start-Process explorer.exe $script:LastDest
+            }
+        } else {
+            $luaOut = Join-Path $dest $p.files.outLua
+            $xmlOut = Join-Path $dest $p.files.outXml
+            foreach ($f in @($luaOut, $xmlOut)) {
+                if (Test-Path -LiteralPath $f) { Set-ItemProperty -LiteralPath $f -Name IsReadOnly -Value $false }
+            }
+            $lua = Build-Lua
+            [System.IO.File]::WriteAllText($luaOut, $lua, (New-Object System.Text.UTF8Encoding($false)))
+            Copy-PluginFile $p $p.files.xml $xmlOut
+            Set-ItemProperty -LiteralPath $luaOut -Name IsReadOnly -Value $true
+            Save-Settings
+            Update-Versions
+            Update-Status
+            if ($script:CurrentPageKind -eq 'plugins') { Render-LibraryCards }
+            elseif ($script:CurrentPageKind -eq 'install') { Build-DestArea; Update-UninstallInstallBtn }
+
+            $script:LastDest = $dest
+            $msg = "Plugin gravado em:`n$dest`n`nArquivos: $($p.files.outLua) e $($p.files.outXml)`n`nPRÓXIMO PASSO`nAbra o grandMA2 e importe o plugin '$($p.name)' na janela de Plugins, em um slot vazio.`n`nO arquivo .lua ficou protegido contra alteração acidental. Para mudar as opções, use este launcher de novo."
+            Show-Overlay 'Instalado com sucesso' $msg 'OK' 'ABRIR PASTA' {
+                if ($SwClose.IsChecked) { $window.Close() }
+            } {
+                Start-Process explorer.exe $script:LastDest
+            }
         }
     } catch {
-        Show-Overlay 'Não consegui instalar' ("Não consegui gravar os arquivos em:`n$dest`n`n$($_.Exception.Message)`n`nTente abrir o launcher como administrador (botão direito, Executar como administrador) ou escolha outra pasta.") 'OK' $null $null $null
+        Show-Overlay 'Não consegui instalar' ("Não consegui gravar os arquivos em:`n$dest`n`n$($_.Exception.Message)`n`nSe a pasta for protegida pelo Windows, reinicie o launcher como administrador ou escolha outra pasta.") 'REINICIAR COMO ADMIN' 'FECHAR' {
+            Restart-AsAdmin
+        } $null
     }
 }
 
@@ -1545,6 +2076,7 @@ function Invoke-Install {
 # =====================================================================
 try {
     $script:PluginList = @(Get-Plugins)
+    $script:PlatformFilter = 'all'
 
     $script:Settings = Read-Settings
     Initialize-AllValues
@@ -1553,12 +2085,25 @@ try {
     if (Test-Path $termsFile) { $script:TermsText = Get-Content -Raw -Encoding UTF8 -Path $termsFile }
     else { $script:TermsText = 'Arquivo termos.txt não encontrado. Reinstale o pacote do launcher.' }
 
-    $script:Dest = @{ Type = 'pc'; Version = $null; VersionName = $null; Drive = $null; Folder = '' }
+    $script:Dest = @{
+        Type       = 'pc'
+        Version    = $null
+        VersionName = $null
+        Drive      = $null
+        Folder     = ''
+        ResType    = 'arena'
+        ResRoot    = $null
+        ResFolder  = ''
+        ResInstall = $null
+    }
     if ($script:Settings) {
         if ($script:Settings.destType)    { $script:Dest.Type = [string]$script:Settings.destType }
         if ($script:Settings.destVersion) { $script:Dest.VersionName = [string]$script:Settings.destVersion }
         if ($script:Settings.destDrive)   { $script:Dest.Drive = [string]$script:Settings.destDrive }
         if ($script:Settings.destFolder)  { $script:Dest.Folder = [string]$script:Settings.destFolder }
+        if ($script:Settings.resDestType) { $script:Dest.ResType = [string]$script:Settings.resDestType }
+        if ($script:Settings.resRoot)     { $script:Dest.ResRoot = [string]$script:Settings.resRoot }
+        if ($script:Settings.resFolder)   { $script:Dest.ResFolder = [string]$script:Settings.resFolder }
     }
 
     # Inicia na Biblioteca sem nenhum plugin aberto no menu lateral
@@ -1571,6 +2116,7 @@ try {
     $PageHost   = $window.FindName('PageHost')
     $PageScroll = $window.FindName('PageScroll')
     $Subtitle   = $window.FindName('Subtitle')
+    $AdminBadge = $window.FindName('AdminBadge')
     $PillDot    = $window.FindName('PillDot')
     $PillText   = $window.FindName('PillText')
     $BtnUpdate  = $window.FindName('BtnUpdate')
@@ -1582,6 +2128,7 @@ try {
     $OvBtn1     = $window.FindName('OvBtn1')
     $OvBtn2     = $window.FindName('OvBtn2')
 
+    if (Test-IsAdmin) { $AdminBadge.Visibility = 'Visible' }
     if ($script:Settings -and $script:Settings.closeOnFinish -eq $true) { $SwClose.IsChecked = $true }
 
     $OvBtn1.Add_Click({
