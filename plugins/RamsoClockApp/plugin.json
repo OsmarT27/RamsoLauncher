@@ -1,0 +1,49 @@
+{
+  "id": "ramsoclock-studio",
+  "name": "RamsoClock Studio",
+  "version": "1.0.0",
+  "platform": "resolume",
+  "target": "app",
+  "installType": "copy",
+  "executable": "RamsoClockApp.exe",
+  "author": "Osmar Tavares",
+  "description": "App standalone de Relogio, Timer, Target Date, Spout2 e OSC Trigger para Resolume Arena.",
+  "files": {
+    "items": [
+      {
+        "src": "RamsoClockApp.exe",
+        "dest": "RamsoClockApp.exe"
+      },
+      {
+        "src": "vc_redist.x64.exe",
+        "dest": "vc_redist.x64.exe"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "requisitos",
+      "title": "Requisitos",
+      "icon": "\ue9d9",
+      "options": [
+        {
+          "type": "heading",
+          "title": "Dependências do Sistema"
+        },
+        {
+          "type": "prerequisite",
+          "title": "1. Visual C++ Redistributable (x64)",
+          "desc": "Obrigatório para rodar o RamsoClock Studio no Windows 64 bits.",
+          "check": "vc_redist_x64",
+          "installer": "vc_redist.x64.exe",
+          "args": "/install /passive /norestart"
+        },
+        {
+          "type": "note",
+          "title": "Como funciona",
+          "desc": "Se o item aparecer como não instalado, clique em Instalar ao lado para executar o instalador incluído na pasta do pacote."
+        }
+      ]
+    }
+  ]
+}
