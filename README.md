@@ -1,14 +1,15 @@
-# RamsoLauncher
+# RamsoLauncher · RamsoHubStudio
 
 <p align="center">
-  <strong>Central desktop para gerenciamento de plugins, traduções e ferramentas de grandMA2 e Resolume Arena.</strong>
+  <strong>Central leve e portátil para instalar, configurar e iniciar plugins e aplicativos do ecossistema RamsoHubStudio.</strong>
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Windows-PowerShell%20%7C%20WPF-0078D6?style=for-the-badge&logo=windows" />
+  <img src="https://img.shields.io/badge/Windows-10%20%7C%2011-0078D6?style=for-the-badge&logo=windows" />
+  <img src="https://img.shields.io/badge/Rust-Tauri-orange?style=for-the-badge&logo=rust" />
   <img src="https://img.shields.io/badge/grandMA2-supported-111111?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Resolume%20Arena-supported-7B2CBF?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Current-v0.7-blue?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Current-v2.0.0-blue?style=for-the-badge" />
 </p>
 
 <p align="center">
@@ -20,208 +21,196 @@
 
 ## Sobre o projeto
 
-O **RamsoLauncher** é uma aplicação independente para Windows, desenvolvida em **PowerShell com interface WPF**, que centraliza o gerenciamento, a configuração, a instalação e a distribuição de plugins, traduções e ferramentas para **grandMA2** e **Resolume Arena**. O launcher integra o ecossistema **RamsoHubStudio**.
+O **RamsoLauncher** é uma central desktop do ecossistema **RamsoHubStudio**, criada para facilitar a instalação, configuração, inicialização e distribuição de plugins e aplicativos para **grandMA2**, **Resolume Arena** e outras ferramentas desenvolvidas pelo estúdio.
 
-O projeto nasceu como uma biblioteca gráfica para facilitar a instalação de plugins no grandMA2 onPC e em dispositivos externos. Evoluiu para atender também fluxos de iluminação e vídeo em tempo real, mantendo as regras específicas de cada ferramenta desacopladas do núcleo do launcher.
+A partir da versão **2.0.0**, o launcher utiliza **Rust + Tauri**, com uma aplicação desktop leve e portátil para Windows. A interface reúne uma biblioteca de ferramentas, gerenciamento de pacotes, instalação por plataforma, verificação de requisitos e acesso a atualizações.
 
-A evolução ocorre de forma incremental e compatível com os pacotes existentes, preservando os formatos utilizados na linha atual enquanto a arquitetura modular é consolidada.
+O projeto evoluiu de uma biblioteca gráfica inicialmente desenvolvida em PowerShell/WPF para uma plataforma dedicada à distribuição das ferramentas do ecossistema RamsoHubStudio. A migração mantém como prioridade a compatibilidade com os formatos de pacotes e os fluxos de trabalho já utilizados.
 
 > Projeto independente e não oficial. Desenvolvido por **Osmar Tavares** — [@osmar.t.neto](https://instagram.com/osmar.t.neto).
 
 ## Estado do projeto
 
-| Linha | Estado | Objetivo |
+| Versão / linha | Estado | Descrição |
 | :--- | :--- | :--- |
-| **v0.7 — Linha atual** | Ativa | Manter o launcher funcional com suporte a grandMA2 e Resolume Arena |
-| **v1.0 — Plataforma modular** | Planejamento / evolução | Separar núcleo, serviços, compatibilidade e testes em módulos independentes |
+| **v2.0.0 — Rust + Tauri** | Atual | Nova aplicação desktop, biblioteca unificada, instalação de plugins e inicialização de Studio Apps |
+| **v0.7 — PowerShell + WPF** | Legada | Linha anterior que introduziu suporte a grandMA2 e Resolume Arena e os manifestos de pacotes |
+| **Evolução contínua** | Em desenvolvimento | Expansão da biblioteca, compatibilidade, ferramentas de desenvolvimento e confiabilidade |
 
-A documentação diferencia recursos existentes de objetivos futuros. Itens descritos como planejados não devem ser considerados disponíveis na versão atual.
+A documentação abaixo descreve o fluxo da linha 2.0.0 e registra os formatos e conceitos herdados da geração anterior quando continuam relevantes. Recursos planejados ou específicos de pacotes individuais não devem ser interpretados como funcionalidades universais do launcher.
 
-## Recursos existentes — v0.7
+## Requisitos do sistema
 
-- **Biblioteca de plugins:** interface gráfica com pesquisa, filtros por plataforma (Todos, grandMA2 e Resolume Arena) e identificação do tipo e status de instalação.
-- **Suporte a diferentes destinos:** detecção de versões do grandMA2 onPC, pendrives, instalações do Resolume Arena e pastas personalizadas.
-- **Destinos grandMA2:** suporte às pastas de plugins do onPC e a caminhos de pendrive no formato <code>&lt;Letra&gt;:\grandMA2\plugins</code>.
-- **Destinos Resolume Arena:** suporte a diretórios de instalação, incluindo Extra Effects e docs\gui, conforme o tipo de pacote.
-- **Configuração por plugin:** painéis laterais gerados dinamicamente a partir de plugin.json, quando aplicável ao pacote.
-- **Configurações persistentes:** preferências salvas em %APPDATA%\RamsoLauncher\settings.json.
-- **Pacotes e diretórios:** suporte a pacotes .rlp, .zip e pastas soltas em plugins\ para desenvolvimento.
-- **Instalação e remoção:** cópia ou geração de arquivos nos destinos selecionados e remoção dos arquivos gerenciados.
-- **Atualizações:** consulta de Releases publicadas no GitHub.
-- **Empacotamento:** EmpacotarPlugin.ps1 e EMPACOTAR_PLUGIN.bat geram pacotes .rlp a partir de pastas de plugins.
-- **Diagnóstico:** inicialização em modo de depuração e registro de erros.
-- **Termos de uso:** apresentação do EULA na primeira execução.
+- **Windows 10 ou Windows 11 (64 bits).**
+- **Microsoft Edge WebView2 Runtime:** necessário para a interface Tauri. Em instalações atualizadas do Windows, normalmente já está disponível.
+- **Microsoft Visual C++ Redistributable (x64):** necessário para alguns aplicativos nativos do ecossistema, como o **RamsoClock Studio**. O launcher verifica esse requisito e oferece a instalação pela aba **Requisitos**.
 
-## Visão da v1.0 — plataforma modular
+Os requisitos adicionais podem variar conforme o aplicativo selecionado. Consulte o card da ferramenta e sua documentação.
 
-A versão 1.0 busca consolidar uma base ainda mais extensível e testável, separando interface, regras de negócio, serviços de instalação, camada de compatibilidade e integrações externas.
+## Recursos do launcher — v2.0.0
 
-### Princípios arquiteturais
+- **Biblioteca unificada:** acesso centralizado aos plugins grandMA2, plugins Resolume Arena e aplicativos do ecossistema RamsoHubStudio.
+- **Cards de ferramentas:** cada item apresenta as ações disponíveis, como abrir configurações, instalar ou iniciar.
+- **Configuração de plugins:** acesso às opções declaradas pelo pacote, quando suportadas.
+- **Escolha do destino:** instalação em diretórios compatíveis, incluindo instalações no PC, console ou dispositivos USB/pendrive, conforme a plataforma e o pacote.
+- **Studio Apps:** inicialização direta de aplicativos pelo card ou instalação em uma pasta fixa, quando essa opção estiver disponível.
+- **Importação de pacotes:** adição de arquivos .rlp e .zip pela ação **Importar**.
+- **Biblioteca local:** descoberta de pacotes .rlp e pastas de plugins colocados no diretório plugins/ ao lado do executável.
+- **Verificação de requisitos:** identificação de dependências necessárias para determinados aplicativos e acesso à instalação pela aba **Requisitos**.
+- **Atualizações:** verificação de novas versões publicadas no repositório oficial do GitHub, automaticamente e pela opção **Atualizações** na barra superior.
+- **Termos de uso:** apresentação e confirmação do EULA na primeira abertura.
 
-- **Modularidade:** componentes independentes com responsabilidades bem delimitadas.
-- **Contratos explícitos:** comunicação entre camadas por estruturas documentadas.
-- **Compatibilidade:** preservação do suporte aos pacotes .rlp, .zip e manifestos existentes.
-- **Evolução incremental:** melhorias sem quebrar o fluxo de trabalho atual em produções.
-- **Segurança operacional:** validação de caminhos e arquivos, backup e recuperação em operações que alterem diretórios.
-- **Testabilidade:** verificação isolada e integrada dos módulos.
-
-### Módulos previstos
-
-| Módulo | Responsabilidade |
-| :--- | :--- |
-| **Core** | Inicialização, ciclo de vida e coordenação da aplicação |
-| **Domain** | Modelos, entidades e regras centrais |
-| **Plugin System** | Descoberta, registro, metadados e ciclo de vida dos pacotes |
-| **Package Manager** | Leitura, validação, empacotamento e distribuição de .rlp |
-| **Installation Service** | Instalação, atualização e remoção de arquivos por plataforma |
-| **Compatibility Layer** | Adaptação e leitura de formatos e configurações existentes |
-| **Infrastructure** | Sistema de arquivos, persistência, logs e integração com GitHub |
-| **UI** | Interface gráfica WPF e interação com o usuário |
-| **Developer Tools** | Diagnóstico, validação e utilitários para autores de pacotes |
-
-Os módulos acima representam a arquitetura planejada, não uma descrição literal da implementação atual.
-
-## Compatibilidade e formatos de pacote
-
-A linha atual utiliza pacotes .rlp — arquivos compactados que contêm plugin.json e os arquivos do pacote — e suporta pastas durante o desenvolvimento.
-
-| Elemento | Uso |
-| :--- | :--- |
-| **plugin.json** | Metadados como id, name, version, platform, target, installType e files, além de configurações quando aplicáveis |
-| **.lua** | Código executado no ambiente grandMA2 |
-| **.xml** | Estrutura e importação associadas a plugins grandMA2 |
-| **.dll e outros arquivos** | Binários e recursos copiados para o destino, incluindo componentes e recursos do Resolume Arena |
-| **.rlp** | Pacote de distribuição do RamsoLauncher |
-| **.zip** | Formato alternativo de distribuição |
-
-### Configurações declarativas e cópia direta
-
-Para plugins configuráveis de grandMA2, o plugin.json pode declarar seções e controles como toggle, text, choice, heading, note e preview, além de regras condicionais como showIf. Esses valores podem ser utilizados para substituir marcadores nos modelos Lua.
-
-Para pacotes de cópia direta, com installType definido como copy, o manifesto pode indicar a plataforma Resolume (platform: resolume), o destino (target: plugins) e os itens em files.items, especificando origem (src) e destino (dest).
-
-Assim, o launcher pode gerenciar tanto plugins que exigem configuração e geração de arquivos quanto pacotes que precisam apenas copiar seus recursos para o diretório apropriado.
-
-## Ecossistema Ramso
-
-O RamsoLauncher atua como gerenciador e instalador central. Cada ferramenta mantém seu próprio propósito e ciclo de desenvolvimento.
-
-- **grandMA2:** ferramentas como **Layout Merger** e **RamsoPSR**, voltadas a fluxos de trabalho de programação, organização e gerenciamento de dados.
-- **Resolume Arena:** ferramentas e utilitários para vídeo e operação em tempo real, incluindo o **RamsoClock**, projeto de relógio, timer, contagem regressiva e automação desenvolvido para o ambiente Resolume.
-
-O objetivo do ecossistema é oferecer uma distribuição consistente para ferramentas distintas, sem transformar o launcher em um componente obrigatório da lógica interna de cada plugin.
-
-## Segurança e integridade
-
-Como os pacotes podem gravar ou remover arquivos em diretórios utilizados durante shows, a evolução da plataforma prioriza:
-
-- Validação de caminhos e diretórios de destino antes da gravação.
-- Verificação da presença dos arquivos exigidos pelo plugin.json.
-- Identificação clara dos arquivos envolvidos na instalação ou remoção.
-- Backups antes de operações críticas.
-- Instalação transacional e rollback para operações que exijam recuperação.
-- Logs de diagnóstico e registro de falhas.
-- Testes em ambiente controlado antes da utilização em produções.
-
-A presença desses objetivos nesta seção não significa que todos os mecanismos avançados de backup e rollback já estejam implementados na versão atual.
-
-## Estrutura atual do projeto
-
-Estrutura de referência da linha atual:
-
-~~~text
-RamsoLauncher/
-├── INICIAR_RamsoLauncher.bat
-├── DIAGNOSTICO.bat
-├── EMPACOTAR_PLUGIN.bat
-├── EmpacotarPlugin.ps1
-├── RamsoLauncher.ps1
-├── termos.txt
-├── README.md
-└── plugins/
-    ├── RamsoPSR.rlp
-    ├── LayoutMerger.rlp
-    └── [outros pacotes e pastas de desenvolvimento]
-~~~
-
-A estrutura acima resume os principais arquivos e a biblioteca de plugins; os pacotes disponíveis podem mudar conforme a versão e o conteúdo do repositório.
+A disponibilidade de cada ação depende do tipo de pacote e da ferramenta selecionada.
 
 ## Como usar
 
 1. Baixe a versão desejada em [Releases](https://github.com/OsmarT27/RamsoLauncher/releases).
-2. Extraia o conteúdo em uma pasta local. Não execute o launcher diretamente de dentro do arquivo compactado.
-3. Execute INICIAR_RamsoLauncher.bat.
-4. Na primeira execução, leia e aceite os termos de uso.
-5. Na Biblioteca, utilize a pesquisa e os filtros para localizar o pacote desejado.
-6. Se o pacote oferecer configurações, abra o painel correspondente e ajuste as opções.
-7. Selecione o destino compatível com a plataforma e confirme a instalação.
+2. Extraia toda a pasta `RamsoLauncher_v2.0.0` para um local de sua preferência, como Área de Trabalho ou Documentos.
+3. Execute **`RamsoLauncher.exe`**.
+4. Na primeira abertura, leia e confirme os **Termos de Uso (EULA)**.
+5. Abra a **Biblioteca** e escolha a ferramenta desejada.
+
+### Instalar plugins grandMA2 ou Resolume Arena
+
+1. Selecione o card do plugin na Biblioteca.
+2. Configure as opções disponíveis, se houver.
+3. Escolha a pasta de destino compatível com a plataforma — por exemplo, instalação no PC/console ou pendrive, conforme o pacote.
+4. Clique em **Instalar** e aguarde a conclusão.
+
+Alguns plugins podem exigir etapas adicionais dentro do grandMA2 ou do Resolume Arena. Siga as instruções fornecidas pelo próprio pacote.
+
+### Iniciar ou instalar Studio Apps
+
+- Para abrir um aplicativo, clique em **Iniciar** diretamente no card, quando disponível.
+- Abra o card para consultar requisitos, informações e opções adicionais.
+- Alguns aplicativos podem oferecer instalação em uma pasta fixa, além da inicialização direta.
+- Se houver dependências pendentes, acesse a aba **Requisitos** para verificar e instalar os componentes necessários.
+
+## Como adicionar novos pacotes
+
+Há duas maneiras de adicionar ferramentas à biblioteca:
+
+**Pelo launcher**
+1. Clique em **Importar** na parte superior da janela.
+2. Selecione um arquivo `.rlp` ou `.zip`.
+
+**Manualmente**
+1. Abra a pasta onde está o `RamsoLauncher.exe`.
+2. Coloque o pacote `.rlp` ou a pasta do plugin dentro de `plugins/`.
+3. Reabra ou atualize a Biblioteca, se necessário.
+
+A estrutura e os metadados internos do pacote precisam ser compatíveis com o tipo de ferramenta que será instalado.
+
+## Atualizações
+
+O RamsoLauncher verifica automaticamente se existem novas versões no repositório oficial do GitHub.
+
+Para verificar manualmente:
+1. Abra o launcher.
+2. Clique em **Atualizações** na barra superior.
+3. Siga as instruções apresentadas pelo aplicativo.
+
+Baixe versões oficiais somente pela página de Releases:
+
+[ github.com/OsmarT27/RamsoLauncher/releases ](https://github.com/OsmarT27/RamsoLauncher/releases)
+
+## Compatibilidade e formatos de pacote
+
+O launcher mantém a linha de compatibilidade com os pacotes utilizados na geração anterior, incluindo arquivos `.rlp`, arquivos `.zip` e pastas de plugins para desenvolvimento. A compatibilidade efetiva depende da versão do manifesto e dos recursos utilizados pelo pacote.
+
+| Elemento | Finalidade |
+| :--- | :--- |
+| **plugin.json** | Manifesto com metadados, plataforma, destino, arquivos e configurações do pacote |
+| **.rlp** | Formato de pacote utilizado pelo ecossistema RamsoLauncher |
+| **.zip** | Formato alternativo de distribuição/importação |
+| **.lua** | Código e modelos utilizados por plugins grandMA2 |
+| **.xml** | Estruturas e arquivos associados a plugins grandMA2 |
+| **.dll e outros arquivos** | Binários e recursos de aplicativos ou plugins, conforme a plataforma |
+
+### Manifesto plugin.json
+
+Os manifestos da geração anterior utilizam campos como:
+
+- `id`, `name` e `version`: identificação do pacote.
+- `platform`: plataforma de destino, como grandMA2 ou Resolume.
+- `target`: diretório lógico de instalação.
+- `installType`: estratégia de instalação, incluindo o modo de cópia direta (`copy`).
+- `files`: arquivos que compõem o pacote e seus caminhos de origem/destino.
+
+Para plugins configuráveis de grandMA2, os manifestos também podem declarar controles como `toggle`, `text`, `choice`, `heading`, `note` e `preview`, além de condições como `showIf`. Em pacotes que utilizam modelos Lua, as opções podem preencher marcadores definidos pelo próprio plugin.
+
+Em pacotes de cópia direta, a definição de `files.items` pode indicar os caminhos `src` e `dest` dos arquivos. A interpretação desses campos depende do formato e da compatibilidade do pacote com a versão do launcher.
+
+> Os campos acima documentam o formato de pacotes já utilizado pelo projeto. Nem todo campo ou controle é aplicável a todos os tipos de ferramenta.
+
+## Ecossistema RamsoHubStudio
+
+O RamsoLauncher funciona como ponto central de distribuição. Cada ferramenta mantém sua finalidade, seus requisitos e seu próprio ciclo de desenvolvimento.
 
 ### grandMA2
 
-Para instalações no grandMA2, selecione a instalação do onPC, um pendrive compatível ou um diretório personalizado. Após a instalação, importe o plugin pelo ambiente grandMA2 quando o tipo de pacote exigir importação manual.
+- **RamsoPSR:** ferramenta relacionada a fluxos de PSR e gerenciamento de conteúdo de shows.
+- **Layout Merger:** utilitário para trabalhar com layouts e organização de dados.
 
 ### Resolume Arena
 
-Para pacotes do Resolume Arena, selecione a instalação ou o destino correspondente. O manifesto do pacote determina os arquivos e subdiretórios que serão copiados. Consulte as instruções específicas de cada ferramenta para concluir a ativação dentro do Resolume.
+- **RamsoClock / RamsoClock Studio:** ferramentas de relógio, timer, contagem regressiva e automação para fluxos de vídeo e operação ao vivo.
 
-## Criando e empacotando plugins
+A presença de uma ferramenta nesta lista identifica sua participação no ecossistema; a disponibilidade para instalação ou inicialização depende dos pacotes publicados na Biblioteca e das respectivas versões.
 
-O launcher utiliza manifestos para descrever os pacotes. Para desenvolver uma ferramenta compatível:
+## Arquitetura e evolução técnica
 
-1. Crie uma pasta para o pacote dentro de plugins/.
-2. Adicione um plugin.json com os metadados e a definição de instalação.
-3. Inclua os arquivos necessários para a plataforma de destino.
-4. Para plugins configuráveis de grandMA2, inclua os modelos Lua, os marcadores correspondentes às configurações e os arquivos XML necessários.
-5. Para instalações por cópia direta, defina installType, platform, target e files.items com src e dest.
-6. Execute EMPACOTAR_PLUGIN.bat ou utilize EmpacotarPlugin.ps1 para gerar o pacote .rlp.
-7. Importe o pacote pela Biblioteca do RamsoLauncher para testar o fluxo de instalação.
+A versão 2.0.0 marca a migração da aplicação desktop de **PowerShell + WPF** para **Rust + Tauri**. Essa mudança estabelece uma base mais adequada à evolução do launcher como central de distribuição e gerenciamento de ferramentas.
 
-Consulte os pacotes de exemplo do repositório e valide os caminhos de origem e destino antes de distribuir uma ferramenta.
+Os princípios que orientam a evolução do projeto são:
 
-## Roadmap
+- **Leveza e portabilidade:** manter uma aplicação desktop simples de distribuir e executar.
+- **Separação de responsabilidades:** distinguir interface, gerenciamento de pacotes, instalação e inicialização de aplicativos.
+- **Compatibilidade:** preservar os formatos e fluxos de pacotes existentes sempre que possível.
+- **Extensibilidade:** permitir a inclusão de novas ferramentas e plataformas sem acoplar suas regras específicas ao núcleo.
+- **Confiabilidade:** validar arquivos e destinos e apresentar mensagens claras durante operações.
+- **Manutenção:** facilitar diagnóstico, atualização e evolução independente dos componentes.
 
-### Linha atual — v0.7
-- [x] Biblioteca gráfica e pesquisa de pacotes.
-- [x] Filtros por plataforma grandMA2 e Resolume Arena.
-- [x] Suporte a pacotes RLP, ZIP e pastas de desenvolvimento.
-- [x] Configuração declarativa por plugin.json, quando aplicável.
-- [x] Instalação em destinos compatíveis com cada plataforma.
-- [x] Empacotador de plugins.
-- [x] Consulta de Releases do GitHub.
+A implementação interna pode evoluir entre versões. Esta seção apresenta os princípios técnicos da linha atual, não uma garantia de que toda arquitetura modular planejada anteriormente já esteja concluída.
 
-### Plataforma modular — v1.0
-- [ ] Formalizar os contratos entre módulos.
-- [ ] Definir a estrutura definitiva da plataforma.
-- [ ] Implementar o núcleo modular.
-- [ ] Consolidar os serviços de instalação por plataforma.
-- [ ] Criar a camada de compatibilidade com os manifestos existentes.
-- [ ] Documentar versionamento e contrato de pacotes.
-- [ ] Criar testes de regressão para pacotes e configurações legadas.
+## Segurança e integridade
 
-### Confiabilidade e ferramentas para desenvolvedores
-- [ ] Ampliar validação de integridade dos pacotes.
-- [ ] Implementar backups e recuperação de operações críticas.
-- [ ] Implementar instalação transacional e rollback.
-- [ ] Ampliar logs, diagnóstico e tratamento de erros.
-- [ ] Criar testes unitários, de integração, compatibilidade e segurança.
-- [ ] Documentar o processo de criação e publicação de ferramentas no ecossistema Ramso.
+A instalação de plugins e aplicativos pode gravar, substituir ou remover arquivos em diretórios utilizados durante produções. Por isso:
+
+- Confira a origem dos pacotes antes de importá-los.
+- Utilize os destinos indicados pela ferramenta e pelo pacote.
+- Mantenha cópias de segurança dos arquivos importantes.
+- Não interrompa instalações ou atualizações em andamento.
+- Teste novas versões em ambiente controlado antes de utilizá-las em uma produção.
+- Instale dependências somente quando forem solicitadas pelo launcher ou pela documentação oficial da ferramenta.
+
+Os mecanismos de validação, backup, recuperação e diagnóstico podem variar conforme a versão e o tipo de operação.
 
 ## Solução de problemas
 
-| Situação | Possível solução |
+| Situação | O que verificar |
 | :--- | :--- |
-| O launcher não abre | Execute DIAGNOSTICO.bat e consulte o registro de erros em %APPDATA%\RamsoLauncher, quando disponível. |
-| O destino do grandMA2 não aparece | Verifique se o grandMA2 onPC está instalado e se o diretório de destino existe. |
-| O destino do Resolume não aparece | Confirme a instalação do Resolume Arena e verifique se o diretório selecionado corresponde à versão instalada. |
-| Erro de permissão | Verifique as permissões da pasta de destino; se necessário, execute o launcher como administrador. |
-| O pacote não é reconhecido | Confira se o arquivo está íntegro e se contém um manifesto plugin.json válido. |
+| O launcher não abre | Confirme se está utilizando Windows 10/11 64 bits e se o WebView2 Runtime está disponível. |
+| Um Studio App não inicia | Abra o card do aplicativo e consulte a aba **Requisitos**. Verifique, por exemplo, o Microsoft Visual C++ Redistributable (x64), quando solicitado. |
+| O plugin não aparece na Biblioteca | Confirme se o pacote .rlp ou a pasta foi colocado em plugins/ ou se a importação foi concluída. |
+| O destino não aparece | Verifique se a instalação do grandMA2/Resolume ou a unidade USB está conectada e se o diretório existe. |
+| A instalação falha | Confira as permissões da pasta de destino, o espaço disponível e a integridade do pacote. |
+| A atualização não é encontrada | Verifique a conexão com a internet e consulte a página de Releases do GitHub. |
+
+Se o problema persistir, abra uma solicitação na página de [Issues](https://github.com/OsmarT27/RamsoLauncher/issues), informando a versão do launcher, a ferramenta envolvida e uma descrição do erro.
+
+## Histórico de desenvolvimento
+
+- **Geração inicial:** biblioteca gráfica em PowerShell + WPF, inicialmente focada em plugins grandMA2.
+- **Linha v0.7:** expansão para Resolume Arena, suporte a pacotes .rlp/.zip, manifestos plugin.json e ferramentas do ecossistema.
+- **Linha v2.0.0:** migração para Rust + Tauri e consolidação da experiência de Biblioteca, importação, instalação, Studio Apps e atualização.
 
 ## Termos de uso e aviso legal
 
 - **Projeto independente:** RamsoLauncher não é afiliado, certificado ou aprovado pela MA Lighting ou pela Resolume.
-- **Uso por conta e risco:** plugins e ferramentas podem alterar arquivos e dados utilizados em produções. Mantenha backups e teste novos pacotes em ambiente controlado.
+- **Uso por conta e risco:** plugins e aplicativos podem alterar arquivos e dados utilizados em produções. Mantenha backups e teste novos pacotes em ambiente controlado.
 - **Compatibilidade:** cada ferramenta pode possuir requisitos próprios de versão, instalação e ativação. Consulte sua documentação.
-- **Inteligência artificial:** ferramentas de IA podem ser utilizadas como apoio ao desenvolvimento; a revisão, manutenção e responsabilidade pelo projeto permanecem com seu autor.
+- **Distribuição:** utilize os canais oficiais do projeto para obter o launcher e os pacotes publicados.
 
 ## Créditos
 
@@ -233,6 +222,6 @@ Consulte os pacotes de exemplo do repositório e valide os caminhos de origem e 
 ---
 
 <p align="center">
-  <strong>RamsoLauncher</strong><br/>
+  <strong>RamsoLauncher · RamsoHubStudio</strong><br/>
   <sub>One platform. Multiple tools. A unified workflow.</sub>
 </p>
